@@ -1,0 +1,8 @@
+full grad check (A dir): fd 317.7813916153 vs analytic 317.7813915842
+sym grad check: A 50.6847630284 vs 50.6847630345;  B 36.0694689547 vs 36.0694689542
+n=  8 full: reached 6/6; iters median 962; time median 0.24s; time/iter 0.245 ms
+n=  8 sym : reached 6/6; iters median 1725; time median 0.38s; time/iter 0.218 ms
+n= 16 full: reached 6/6; iters median 925; time median 0.56s; time/iter 0.601 ms
+n= 16 sym : reached 6/6; iters median 2062; time median 1.12s; time/iter 0.544 ms
+n= 32 full: reached 6/6; iters median 1200; time median 2.44s; time/iter 2.036 ms
+n= 32 sym : reached 6/6; iters median 3062; time median 5.85s; time/iter 1.887 ms

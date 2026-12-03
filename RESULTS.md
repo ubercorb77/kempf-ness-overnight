@@ -1,0 +1,146 @@
+# Kempf–Ness balancing for linear systems: overnight results (Dec 3, 2026)
+
+Notation follows *Kempf–Ness Norm-Balancing for Linear Systems: A Reference Note (v6)* ("the notes").
+A SISO system of order n has transfer function H(z) = Σ_μ R_μ/(z − λ_μ) with distinct poles λ_μ and nonzero
+residues R_μ. Gauge b̂ = 1 means B̂ = S⁻¹B = (1,…,1)ᵀ, so Ĉ = CS = (R_1,…,R_n), and Γ = S\*S where A = SΛS⁻¹.
+The balanced point is the unique minimizer of K = ‖A‖² + ‖B‖² + ‖C‖² on the fiber (Cor. 3.10).
+
+Check levels: **proof**, **symbolic** (exact computer algebra), **numeric** (float64; tolerances stated).
+Scripts are in `scripts/`; the timestamped record is `NOTEBOOK.md`, `AUDIT.log` and the git history.
+
+---
+
+## Result 1. Exact balanced point at n = 2 (Open Problem 1, "smallest analytic target")
+
+Let Δ = λ₁ − λ₂, θ = arg(R₁R̄₂), P = |R₁| + |R₂|, Q = 2√(|R₁||R₂|)·|sin(θ/2)|, h = |R₁ + R₂| = |h₁|,
+and define β ≥ 0 by tanh β = Q/P (equivalently cosh β = (|R₁| + |R₂|)/|R₁ + R₂|).
+
+**Theorem 1.** The balanced Gram matrix (gauge b̂ = 1) is
+
+  Γ\* = [[ |R₁| cosh τ , γ ], [ γ̄ , |R₂| cosh τ ]],  |γ| = √(|R₁||R₂|) sinh τ,  arg γ = arg(−conj(1 − e^{iθ})),
+
+where τ ∈ [0, β] is the unique root of
+
+  |Δ|² sinh τ + (|R₁| + |R₂|) tanh τ = 2√(|R₁||R₂|) |sin(θ/2)|
+
+(a quartic in e^τ, so solvable by radicals). The normalized shear is |g\*| = tanh τ, and
+
+  K_min(H) = |λ₁|² + |λ₂|² + |Δ|² sinh² τ + 2|R₁ + R₂| cosh(β − τ).
+
+*Check:* symbolic (all four partial derivatives of the reduced energy vanish identically; `t1_n2_symbolic.py`)
+plus numeric (600 random systems: µ = 0 to 1e-48 at 50 digits; brute-force minimization never beats the formula).
+
+*Limits.* |Δ| → ∞ gives τ → 0 and K_min → Σ|λ|² + 2(|R₁| + |R₂|) (the conformal value, Prop. 7.2).
+|Δ| → 0 gives K_min → Σ|λ|² + 2|R₁ + R₂| (the Cauchy–Schwarz floor). Linearizing reproduces Thm 6.2's Ω₁₂ = |Δ|² + |R₁| + |R₂|.
+θ = 0 gives τ = 0 (the conformality criterion, Thm 7.1).
+
+**Geometric form (Theorem 1′).** In hyperbolic 3-space Pos(2)/scale there are two geodesics: ℓ, the normal
+(diagonal) Gram matrices, and m = {Γ : Γb ∥ c\*}, where the B, C energy is smallest. After optimizing the scale, the
+B, C energy is exactly 2|h₁| cosh dist(Γ, m), and dist(ℓ, m) = β. The balanced point lies **on the common
+perpendicular of ℓ and m**, at distance τ from ℓ and β − τ from m, where the pole repulsion |Δ|² sinh²(dist to ℓ)
+balances the horofunction pull: |Δ|² sinh 2τ = 2|h₁| sinh(β − τ). (*numeric*, 4e-14 and 3e-13.)
+
+## Result 2. Symmetric structure of the balanced point, any n (reduces Open Problem 1)
+
+**Theorem 2 (complex-symmetric balanced realization).** If Hᵀ = H (every SISO system; reciprocal MIMO systems
+with m = p), the balanced realization v satisfies Aᵀ = UAU\*, Cᵀ = UB, Bᵀ = CU\* for a unique **symmetric** unitary U.
+Hence H has a complex-symmetric balanced realization (A = Aᵀ, C = Bᵀ), unique up to real orthogonal O(n).
+
+*Proof.* The map τ(A,B,C) = (Aᵀ, Cᵀ, Bᵀ) preserves the fiber when Hᵀ = H, preserves K, and satisfies
+µ(τv) = −conj(µ(v)), so it maps the balanced U(n)-orbit to itself: τv = U·v with U unitary. Applying τ twice
+gives v = (ŪU)·v, so ŪU = I by freeness, so U = Uᵀ. Takagi gives U = W̄W\* with W unitary, and W\*·v is
+complex-symmetric. ∎ (*numeric* for MIMO m = p ≤ 3, n ≤ 6: 3e-13.)
+
+**Corollary 2.1 (SISO, gauge b̂ = 1).** Γ\* = diag(√R̄) · exp(iA) · diag(√R) with A **real antisymmetric**.
+Equivalently J = Γ\* diag(R)⁻¹ is coninvolutory (J J̄ = I). In particular **det Γ\* = ∏_μ |R_μ|**, independent of the poles,
+and the B and C energies are equal. (*proof* via Thm 2, or directly: f_{λ,c}(D\*Γ′⁻¹D) = f_{λ̄,c̄}(Γ′) with D = diag(R),
+plus conjugation symmetry and uniqueness. *Numeric* n ≤ 8: 3e-12, det ratio 1 ± 1e-10.)
+
+**Corollary 2.2 (reduction of Open Problem 1).** The balanced point is the minimizer over A ∈ so(n, ℝ), which has
+n(n−1)/2 unknowns instead of the n² of the (Γ, T) system, of
+
+  𝒦(A) = Σ|λ|² + λ\*(E ∘ E − I)λ + 2ψ\*Eψ,  E = exp(iA), ψ = √R (∘ = Hadamard product).
+
+The whole torus/T part of the master system (†) is solved in closed form. At n = 2 this is exactly
+|Δ|² sinh² τ + 2(P cosh τ − Q sinh τ). The slice diag(√R̄) exp(i·so(n)) diag(√R) is a totally geodesic copy of
+SO(n,ℂ)/SO(n) in Pos(n), which is the principled reduced basis Remark 3.12 asked for. (*numeric* n ≤ 8: 2e-13.)
+
+**Corollary 2.3 (training).** For SISO data-fit losses, τ is a Frobenius isometry preserving the loss, so
+{A = Aᵀ, C = Bᵀ} is invariant under gradient descent.
+
+**Fiedler form of the pole energy (all n).** tr(Γ⁻¹Λ\*ΓΛ) − Σ|λ|² = λ\*(Γ ∘ Γ⁻ᵀ − I)λ. Fiedler's inequality
+Γ ∘ Γ⁻ᵀ ⪰ I is then exactly the Schur inequality (Prop. 3.1). (*proof*, two lines.)
+
+**General-n geometry.** For every n, √(b\*Γb · cΓ⁻¹c\*)/|cb| = cosh dist(Γ, m) with m ≅ ℝ × Pos(n−1) totally geodesic
+(*numeric* n = 3, 4: 1.5e-12), and dist(normal flat, m) = arccosh(Σ|R_μ|/|ΣR_μ|). But the balanced point does **not**
+travel along a geodesic as the poles are scaled when n ≥ 3 (falsified; 6–30% deviation).
+
+## Result 3. The entropy (Open Problem 2)
+
+**Theorem 3 (splitting).** At every complex-symmetric realization (balanced or not), T\*T restricted to u(n) is
+block-diagonal for u(n) = o(n) ⊕ i·sym(n, ℝ). *Proof:* σ(ξ) = −ξᵀ satisfies T(σξ) = τ(Tξ), and τ is an isometry. ∎
+(*numeric* ≤ 1e-16.)
+
+**Theorem 4 (Vandermonde rigidity of the symmetric half).** At the balanced point of any SISO system,
+
+  det_ℝ(T\*T | i·sym(n)) = 2ⁿ ∏_μ |R_μ| ∏_{μ<ν} |λ_μ − λ_ν|² = 2ⁿ |det 𝓗ₙ|,
+
+where 𝓗ₙ is the n×n Hankel matrix of Markov parameters. This holds for any non-normality.
+
+*Proof.* At a symmetric point, T\*T on sym(n,ℂ) is L\*L for the **square** map L: sym(n,ℂ) → so(n,ℂ) ⊕ ℂⁿ,
+L(ξ) = ([ξ, A], √2 ξB). Then:
+1. det L is O(n,ℂ)-invariant up to sign.
+2. Symmetric realizations of H form a single O(n,ℂ)-orbit.
+3. At the diagonal realization (Λ, √R, √Rᵀ), L is block-triangular with diagonal blocks diag(λ_j − λ_i) and √2·diag(√R).
+4. On M (µ = 0), T\*T commutes with the real structure ξ ↦ −ξ\* (Thm 4.2), which turns det_ℂ on sym(n,ℂ) into det_ℝ on i·sym(n). ∎
+
+(*numeric*, n = 2…6: ratio exactly 2ⁿ to 1e-10, and **not** constant off balance, consistent with step 4.)
+
+**Corollary 3.1 (entropy).**
+
+  S(H) = log vol U(n) + (n/2) log 2 + ½ log|det 𝓗ₙ| + ½ log det(T\*T | o(n)).
+
+The third term is pluriharmonic away from the discriminant and from zero residues; it is exactly the
+Vandermonde factor seen to leading order in Prop. 4.4. The last term is the Hessian of the reduced energy 𝒦 of
+Cor. 2.2, so **Open Problem 2 reduces to Open Problem 1**.
+
+**Theorem 5 (n = 2, exact entropy).** At n = 2 the o(2) block is Ω(τ) := |Δ|² cosh 2τ + |h₁| cosh(β − τ), the exact
+non-normal deformation of the notes' Ω₁₂ (equal to it at τ = 0), and
+
+  S(H) = log vol U(2) + ½ log[ 4 |Δ|² |R₁||R₂| · (|Δ|² cosh 2τ + |h₁| cosh(β − τ)) ].
+
+(*symbolic* on the whole slice: det = 4|Δ|²|R₁||R₂|(|Δ|² cosh 2a + P cosh a − Q sinh a); matches numeric Gram to 2e-14.)
+
+## Result 4. Open Problem 3 resolved (pluriharmonicity away from Δ)
+
+**Theorem 6.** For SISO systems (and MIMO with m = p), in pole/residue coordinates z = (λ, R),
+
+  det_ℂ(T\*T | gl(n,ℂ)) · det h(z) = |V(λ)|⁴  (V = Vandermonde),
+
+where h is the quotient Kähler metric in these coordinates. *Proof.* The complexified orbit vectors T(E_ab) and the
+holomorphic coordinate lifts ∂v/∂z_j (taken at fixed balanced gauge S) form a square frame of V. Its Gram determinant
+is det(T\*T)·det h (Schur complement, since h is the Gram matrix of the lifts projected orthogonally to the complexified
+orbit). At v = S·v₀ the frame is (S acting on V) ∘ [frame at v₀] ∘ Ad_{S⁻¹}, with determinants det(S)^{m−p} = 1 and 1.
+At the diagonal realization v₀ = (Λ, 1, R) the frame is block-triangular with determinant ±∏_{a≠b}(λ_b − λ_a). ∎
+(*numeric*: ratio 1 to 1e-11 for n = 2…5.)
+
+**Corollary 6.1.** Ric(g) = −i∂∂̄ log det h = 2i∂∂̄S on the locus of distinct poles: **the Ricci potential is exactly
+twice the entropy**. Theorem 4.3's Gram factor is exactly |V|⁴, not just to leading order (Prop. 4.4).
+The volume form of the quotient metric is explicit up to OP1's reduced Hessian:
+det h = |V(λ)|² / (2ⁿ ∏|R_μ| · det(T\*T | o(n))). At n = 2: det h = |Δ|² / (4|R₁||R₂| Ω(τ)), fully explicit.
+
+## Negative results (honest outcomes)
+
+- **Symmetric parametrization for training (G18).** Exact and invariant under gradient descent, but 1.8–2.6× more
+  iterations than the full parametrization (n = 8, 16, 32; 6 seeds each) and only 7–11% cheaper per step, so net
+  1.6–2.4× slower to 1e-2 recovery.
+
+- **Integrability (G12).** The gradient flow of the SISO Markov-fit loss (n = 2) has no polynomial conserved quantity
+  of degree ≤ 4 beyond polynomials in µ (exhaustive null-space search; dimensions 4, 4, 14 exactly). Parked.
+- **Pairwise approximation (G6).** Assembling Γ from n = 2 pair solutions is right to first order only; it fails for close poles.
+- **Geodesic path (G7).** The balanced point moves along a geodesic under pole scaling only at n = 2.
+
+## In progress at the time of writing
+
+- **G17 (Open Problem 1, n = 3):** is there a closed form in radicals? Critical points of 𝒦 at n = 3: at least 19 complex.
+  The Galois group is being computed by numerical monodromy (n = 2 pipeline validated: S₄).
