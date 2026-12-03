@@ -124,7 +124,7 @@ directly computed quotient metric.)
 
 **Theorem 2⁗ (no formula in radicals at n = 3 and n = 4).** At n = 3 the critical points of the reduced energy 𝒦 (Cayley
 coordinates, saturated by det(I − X) ≠ 0) are the 24 roots of an irreducible eliminant over ℚ(data), whose Galois group
-is the full symmetric group S₂₄. So the balanced point is algebraic of degree 24 but **not expressible in radicals**.
+is the full symmetric group S₂₄. So the balanced point is algebraic of degree 24 but **not expressible in radicals**. (The degree 24 is now also proved by hand: Theorem 8.)
 At n = 2 the same computation gives degree 4 and S₄, matching Theorem 1's quartic. **At n = 4 the degree is 224 and the Galois group is S₂₂₄** (30 primes: the patterns leave no rational factor; 139- and 131-cycles plus odd patterns). **At n = 5 the degree is 3200** (one prime; Galois group not computed). Degree sequence 4, 24, 224, 3200, which fits d_n = 2^(2n−3)·((n−1)! + 1) exactly (a fit to four points, predicting 103,424 at n = 6). **At n = 6, monodromy (HomotopyContinuation.jl, 107 min) finds 73,382 critical points before its heuristic stop, so d₆ ≥ 73,382.** This rules out OEIS A224800 (which matches 4, 24, 224, 3200 and continues 70,144); it does not rule out 103,424, but the run levelled off far below it. Because 73,382 = 2·36,691 breaks the 2-adic pattern of the earlier terms, completeness is being checked by an independent run plus a trace test (G44).
 *Method:* msolve (exact Gröbner bases / rational parametrization over 𝔽_p) for 30 primes and two data sets; the
 eliminant's degree is 24 at every prime. Its factorization patterns are Frobenius cycle types: a pattern (24) gives
@@ -194,6 +194,24 @@ This is what the numerics show: the ε⁻³ stratum kills moments k = 0, 1, 2 (2
 (2g/(g−1) = 4), and for a rank-one direction E∞ = x yᵀ the conditions read xᵀD_uᵏx = yᵀD_vᵏy = 0. At n = 4 three such
 conditions pin x to the 2ⁿ⁻¹ Vandermonde sign classes, which is why e₄ is a pure count of sign pairs. A general formula for
 e_n still needs (i) why g ≤ 3 and (ii) how many critical points sit over each admissible direction.
+
+**Theorem 8 (escape rate; d₂ and d₃ proved).** In the setting of Lemma 7, any family of critical points with ε → 0 and
+‖E‖ → ∞ obeys
+
+  ‖E‖^(n−3) ≥ c·ε^(−(n−1))  (c > 0 depending on u, v, b),
+
+so escapes are impossible for n ≤ 3, and for n ≥ 4 they grow at least like ε^(−(n−1)/(n−3)) (ε⁻³ at n = 4, ε⁻² at n = 5).
+Consequently **d_n = 2ⁿ⁻¹·n! + e_n with e_n = 0 for n ≤ 3: d₂ = 4 and d₃ = 24 are now proved**, not just computed.
+*Proof.* Lagrange interpolation in the distinct u_i gives e_ie_iᵀ = Σ_{k<n} c_{ik} D_uᵏ, so for the i-th row r_i of E,
+r_i r_iᵀ = Eᵀe_ie_iᵀE = Σ_k c_{ik} Yᵏ, and by Lemma 7 ‖r_i‖² = ‖r_i r_iᵀ‖ ≤ C(ε‖E‖ + 1)^(n−1). Summing over i,
+‖E‖² ≤ C′(ε‖E‖ + 1)^(n−1). If ε‖E‖ stayed bounded so would ‖E‖; hence ε‖E‖ → ∞ and ‖E‖² ≤ C″(ε‖E‖)^(n−1). For the count:
+for generic b and all but finitely many ε the system has d_n nondegenerate solutions; as ε → 0 each path either converges to
+a critical point of the Brockett function f₀ or escapes. f₀'s critical points on SO(n, ℂ) are the 2ⁿ⁻¹·n! signed permutations
+([Y, D_v] = 0 forces Y diagonal, so the columns of E are ±e_σ(j)), and they are nondegenerate (Hessian entries
+∝ (u_σ(i) − u_σ(j))(v_i − v_j) ≠ 0), so each attracts exactly one path (implicit function theorem). ∎
+
+The bound matches the numerics: at n = 4 every escape has exponent exactly 3 = (n−1)/(n−3); at n = 5 the exponents are 2 = (n−1)/(n−3)
+and 3. Still open: an upper bound on the exponent and the number of branches per stratum, which together would give e_n.
 
 **Contrast: generic weights keep everything finite (G38).** For the generic weighted problem Σ aᵢⱼEᵢⱼ² + tr(bᵀE) the same
 degeneration b → 0 loses nothing (every path has exponent 0 at n = 3 and 4). The limits are block-structured: rows and
