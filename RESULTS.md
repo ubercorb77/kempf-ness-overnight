@@ -260,9 +260,9 @@ and 3. Still open: an upper bound on the exponent and the number of branches per
 | strata for n ≥ 5 (n = 5: 1,024 at g = 3, 256 at g = 2) | numerical; directions not yet resolved (needs ε ≪ 0.02) |
 | d₆ | ≥ 73,382 (numerical lower bound); independent rerun + trace test was still running at 10:00 |
 
-The natural tool for the missing steps is the wonderful (De Concini–Procesi) compactification of SO(n): its boundary strata are
-indexed by subsets of simple roots, the rank-one isotropic escapes live on a single boundary divisor, and the branch count
-over each admissible direction is a local intersection multiplicity there.
+A natural tool for the missing steps is the wonderful (De Concini–Procesi) compactification of SO(n), whose boundary strata
+are indexed by subsets of simple roots. My unverified expectation: the rank-one isotropic escapes lie over one boundary
+stratum, and the branch count over each admissible direction is a local intersection multiplicity there.
 
 **Contrast: generic weights keep everything finite (G38).** For the generic weighted problem Σ aᵢⱼEᵢⱼ² + tr(bᵀE) the same
 degeneration b → 0 loses nothing (every path has exponent 0 at n = 3 and 4). The limits are block-structured: rows and
