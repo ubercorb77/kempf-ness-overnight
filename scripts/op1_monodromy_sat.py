@@ -44,7 +44,7 @@ F0 = sp.lambdify((y, params, asym), eqs, "numpy")
 Jk0 = sp.lambdify((y, params, asym), sp.Matrix(eqs).jacobian(y), "numpy")
 Jp0 = sp.lambdify((y, params, asym), sp.Matrix(eqs).jacobian(params), "numpy")
 F = lambda z, p: F0(z, p, apatch); Jk = lambda z, p: Jk0(z, p, apatch); Jp = lambda z, p: Jp0(z, p, apatch)
-D = lambda z, p: 1.0 if abs(z[0]) > 1e-12 else 0.0   # den != 0 is enforced by the saturation equation
+D = lambda z, p: 1.0 if abs(z[0]) > 1e-3 * np.linalg.norm(z) else 0.0   # finite (affine) solutions only; den != 0 via saturation
 m = m + 1
 
 
@@ -65,11 +65,11 @@ def same(a, b):
     return np.linalg.norm(a - b) < 1e-6 * (1 + np.linalg.norm(b))
 
 
-def solve_all(p, starts=20000):
+def solve_all(p, starts=12000):
     sols = []
     for _ in range(starts):
         z0 = cplx(m); z0 = z0 / (apatch @ z0); z, ok = newton(z0, p)
-        if ok and abs(z[0]) > 1e-7 * np.linalg.norm(z) and abs(D(z, p)) > 1e-8 and not any(same(z, s) for s in sols):
+        if ok and D(z, p) > 0 and not any(same(z, s) for s in sols):
             sols.append(z)
     return sols
 

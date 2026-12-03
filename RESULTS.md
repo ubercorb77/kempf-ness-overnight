@@ -118,7 +118,7 @@ under τ, while T(sym(n,ℂ)) is odd. So the horizontal projection only removes 
 
 where W collects the inner products of the lifts with T(o(n,ℂ)). At n = 2, o(2,ℂ) is one-dimensional, so h is the explicit
 lift Gram matrix minus a **rank-one** correction, all elementary in τ, λ, √R. That gives an explicit metric at a generic
-(non-normal) point, the stated purpose of Open Problem 1. (*proof* of the structure; *numeric* n = 2: 7.6e-15 against the
+(non-normal) point, the stated purpose of Open Problem 1. (*proof* of the structure; *numeric* n = 3, 4: o(n,ℂ)-only projection equals the full one to 3e-16; n = 2: 7.6e-15 against the
 directly computed quotient metric.)
 
 ## Result 3. The entropy (Open Problem 2)

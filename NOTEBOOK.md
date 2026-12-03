@@ -20,6 +20,7 @@ Rules: see CHARTER.md. New entries are added at the bottom; earlier entries are 
 | 2026-12-03 03:59 | 2026-12-03 04:06 | moonshot | OP1 | G17 attempts (projective, saturation), G24 setup |
 | 2026-12-03 04:04 | 2026-12-03 04:07 | moonshot | OP1 | G24 explicit n=2 metric via tau-parity |
 | 2026-12-03 04:07 | 2026-12-03 04:10 | main | SCALE | banded adjoint-gradient study: implementation, gradient check, launch (8 cores, background) |
+| 2026-12-03 04:10 | 2026-12-03 04:12 | moonshot | OP1 | G26 boundary, RESULTS summary, G17 attempt 5 (tracker fix), Thm 2''' check n=3,4 |
 
 Categories: `moonshot` (targets 1–2), `main` (targets 3–4), `check` (re-checking existing claims), `infra` (setup, tooling).
 
@@ -114,3 +115,5 @@ At every cycle and right after any result, answer two separate questions: (1) wh
 **03:59** SCALE theory note (04:00): A.4's untried item (b), 'natural gradient with T*T as preconditioner', is not a new optimizer. By Thm 2.1, Euclidean GD upstairs from a balanced start IS the g-gradient flow downstairs (in continuous time), and the gradient of a gauge-invariant loss is already horizontal, so T*T (which acts on vertical/gauge directions) has nothing to precondition. A genuinely different method needs a LOSS-dependent preconditioner (Gauss-Newton/Fisher of the Markov map).
 
 **04:10** G25 setup fix (04:11): first banded run used Hatano-Nelson asymmetry g = 0.4 at every n, so Markov parameters grow transiently like e^{0.4 n} (overflow at n = 1600, NaN in 1.8 s; e^160 dynamic range at n = 400). Fixed: g = min(0.4, 3/n) (transient growth <= e^3 for all n) and a stable start (Gershgorin radius 0.7). Old partial output kept as results/scale_banded_v1_badscaling.jsonl.
+
+**04:12** Thm 2''' (metric structure) checked numerically at n = 3, 4: projecting the holomorphic lifts off T(o(n,C)) only equals the full horizontal projection to 2.6e-16 (op1_metric_general.py). G17 attempt 5: fixed the saturated tracker's finite-solution filter (points at infinity were being counted); n = 2 now gives exactly 4 solutions and S4; n = 3 running.
