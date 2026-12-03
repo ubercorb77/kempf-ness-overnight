@@ -1,0 +1,118 @@
+"""Bravery audit for the overnight run. Checks NOTEBOOK.md against the ⚙ rules in CHARTER.md.
+
+Usage:  .venv/bin/python audit.py [--now "YYYY-MM-DD HH:MM"] [--notebook PATH]
+Appends one line per run to AUDIT.log (next to the notebook) and prints the report.
+Exit code 0 = all rules pass, 1 = at least one rule fails.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import pathlib
+import sys
+
+FMT = "%Y-%m-%d %H:%M"
+CATEGORIES = {"moonshot", "main", "check", "infra"}
+
+
+def parse_table(text: str, header_first_cell: str) -> list[list[str]]:
+    """Rows of the first markdown table whose header starts with `header_first_cell`."""
+    rows, inside = [], False
+    for line in text.splitlines():
+        s = line.strip()
+        if not s.startswith("|"):
+            if inside:
+                break
+            continue
+        cells = [c.strip() for c in s.strip("|").split("|")]
+        if not inside:
+            if cells and cells[0].lower() == header_first_cell:
+                inside = True
+            continue
+        if set("".join(cells)) <= set("-: "):  # separator row
+            continue
+        rows.append(cells)
+    return rows
+
+
+def t(s: str) -> dt.datetime:
+    return dt.datetime.strptime(s.strip(), FMT)
+
+
+def audit(notebook: pathlib.Path, now: dt.datetime) -> tuple[bool, list[str]]:
+    text = notebook.read_text()
+    problems, lines = [], []
+
+    # time log: | start | end | category | target | what |
+    minutes = {c: 0.0 for c in CATEGORIES}
+    stamps = []
+    for r in parse_table(text, "start"):
+        try:
+            a, b, cat = t(r[0]), t(r[1]), r[2].lower()
+        except (ValueError, IndexError):
+            problems.append(f"unreadable time-log row: {r}")
+            continue
+        if cat not in CATEGORIES:
+            problems.append(f"unknown category {cat!r} in time log")
+            continue
+        minutes[cat] += max((b - a).total_seconds() / 60, 0)
+        stamps += [a, b]
+    total = sum(minutes.values())
+
+    # guess log: | id | logged | target | risk | guess | test | outcome |
+    guesses = []
+    for r in parse_table(text, "id"):
+        try:
+            guesses.append((t(r[1]), r[3].lower(), r[6] if len(r) > 6 else ""))
+        except (ValueError, IndexError):
+            problems.append(f"unreadable guess-log row: {r}")
+    stamps += [g[0] for g in guesses]
+
+    share = lambda c: minutes[c] / total if total else 0.0
+    lines.append(f"logged {total/60:.2f} h | moonshot {share('moonshot'):.0%} | main {share('main'):.0%} "
+                 f"| check {share('check'):.0%} | infra {share('infra'):.0%}")
+
+    if total >= 120 and share("moonshot") < 0.50:
+        problems.append(f"moonshot share {share('moonshot'):.0%} < 50%")
+    if total >= 60 and share("check") > 0.10:
+        problems.append(f"check share {share('check'):.0%} > 10%")
+
+    bold = sum(g[1] == "bold" for g in guesses)
+    lines.append(f"guesses {len(guesses)} | bold {bold} | resolved {sum(bool(g[2]) for g in guesses)}")
+    if guesses and bold / len(guesses) < 0.60:
+        problems.append(f"bold guesses {bold}/{len(guesses)} < 60%")
+
+    if stamps:
+        start = min(stamps)
+        last_guess = max((g[0] for g in guesses), default=start)
+        gap_guess = (now - last_guess).total_seconds() / 60
+        gap_any = (now - max(stamps)).total_seconds() / 60
+        lines.append(f"minutes since last guess {gap_guess:.0f} | since last entry {gap_any:.0f}")
+        if gap_guess > 90:
+            problems.append(f"no new guess for {gap_guess:.0f} min (> 90)")
+        if gap_any > 75:
+            problems.append(f"no notebook entry for {gap_any:.0f} min (> 75)")
+    else:
+        problems.append("notebook has no entries yet")
+
+    return not problems, lines + [f"FAIL: {p}" for p in problems]
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--now", help='override the clock, "YYYY-MM-DD HH:MM"')
+    ap.add_argument("--notebook", default=str(pathlib.Path(__file__).with_name("NOTEBOOK.md")))
+    a = ap.parse_args()
+    now = t(a.now) if a.now else dt.datetime.now().replace(second=0, microsecond=0)
+    nb = pathlib.Path(a.notebook)
+    ok, lines = audit(nb, now)
+    verdict = "PASS" if ok else "FAIL"
+    report = f"[{now.strftime(FMT)}] {verdict} :: " + " || ".join(lines)
+    with open(nb.with_name("AUDIT.log"), "a") as f:
+        f.write(report + "\n")
+    print(report)
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
