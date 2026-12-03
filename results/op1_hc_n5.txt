@@ -1,0 +1,10 @@
+start residual: 4.011496933854936e-15
+n=5: monodromy found 3200 solutions in 54.3 s; MonodromyResult
+===============
+• return_code → :success
+• 3200 solutions
+• 5678 tracked loops
+• random_seed → 0x66b0fd7d
+degeneration eps=1e-6: finite endpoints 1883, at signed permutations 1882, diverged/at infinity 1317; 2^(n-1) n! = 1920
+large finite endpoints: 1
+julia --project=jl -t 8 scripts/op1_hc.jl 5 3200 degen  220.61s user 1.58s system 349% cpu 1:03.56 total

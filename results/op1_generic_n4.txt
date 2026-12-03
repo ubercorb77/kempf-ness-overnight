@@ -1,0 +1,2 @@
+n=4 mode=generic seed=1: eliminant degree 960
+.venv/bin/python scripts/op1_generic.py 4 1 generic  13.59s user 0.40s system 161% cpu 8.677 total

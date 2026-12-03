@@ -23,7 +23,7 @@ The notes list five open problems (§10). Tonight's status, for SISO systems (an
 Other outcomes:
 - **Integrability:** no hidden polynomial conservation law of the learning flow up to degree 4 (negative). But Thm 2′ identifies the
   balanced locus as a Kazhdan–Kostant–Sternberg (Calogero–Moser-type) reduction, which is a sharper version of the §7.2 hint.
-- **Scaling (A.4):** dense systems: iterations flat in n (n ≤ 128); banded systems: iterations grow with n (n = 800, 1,600 fail to reach 1e-2 within 30k iterations). In the complex-symmetric parametrization the backward pass is free, but training is 1.6–2.4× slower overall (G18).
+- **Scaling (A.4):** dense systems: iterations flat in n (n ≤ 128); banded systems: iterations grow with n (n = 800, 1,600 fail to reach 1e-2 within 30k iterations) with plain gradient descent, but **matrix-free Gauss–Newton/LM + CG has flat cost** (median 160–250 gradient-equivalents, n = 100–1,600, 18/18 runs), so the growth is an optimizer artifact, not intrinsic (G30). In the complex-symmetric parametrization the backward pass is free, but training is 1.6–2.4× slower overall (G18).
   Fitting in CM coordinates fails at chart walls (G22). Plain gradient descent *is* already the natural gradient for the quotient metric,
   so A.4's untried item (b) is moot. The controlled iterations-vs-n study is below.
 
@@ -132,6 +132,33 @@ after powering; p > 12 forces primitivity, and Jordan's theorem (p ≤ 21) gives
 (*exact modular computation + standard Galois theory*; assumes good reduction at the primes used, and the degree never dropped.)
 Earlier numerical counts (19 by Newton, 62–64 by unreliable path tracking) were wrong; the exact count is 24.
 
+**Theorem 2⁵ (what the degree counts: a Brockett function plus a linear term).** Write E = exp(iK) ∈ SO(n, ℂ). The reduced
+energy is λ\*(E∘E)λ + 2ψ\*Eψ − const, and Σ λ̄ᵢλⱼ Eᵢⱼ² = tr(D_λ̄ E D_λ Eᵀ). So d_n is the number of critical points on
+SO(n, ℂ) of
+
+  f(E) = tr(D_u E D_v Eᵀ) + tr(bᵀE),
+
+a **Brockett function plus a linear term**. Exact counts (msolve mod p) show what matters:
+
+| weights at n = 3 (n = 4) | count |
+|---|---|
+| rank-one quadratic u vᵀ, rank-one linear p qᵀ (the balancing problem) | 24 (224) |
+| rank-one quadratic, **generic** linear b | 24 (224) |
+| generic quadratic, rank-one linear | 40 |
+| generic quadratic, generic linear (weighted Procrustes) | 40 (960) |
+| rank-one quadratic with a repeated weight (v₁ = v₂) | 16 |
+
+So the drop below the generic weighted-Procrustes count comes entirely from the rank-one (Brockett) quadratic part, and
+d_n is the number of critical points of a generic linear perturbation of a Brockett function. *(Exact modular counts; G32.)*
+
+**Degeneration (G33).** As b → 0 the Brockett function's critical points on SO(n, ℂ) are exactly the 2ⁿ⁻¹·n! signed
+permutation matrices, all nondegenerate (Eᵀ D_u E must commute with D_v, so it is diagonal, so E is a signed permutation).
+Hence d_n = 2ⁿ⁻¹·n! + e_n, where e_n solutions escape to infinity. Homotopy continuation (HomotopyContinuation.jl,
+monodromy, which reproduces 24, 224 and 3,200 exactly) confirms the split: n = 3: 24 + 0; **n = 4: 192 at signed permutations + 32 at
+infinity**; n = 5: 1,882 tracked to signed permutations (of 1,920; the rest are path failures of a one-step track) + the rest at infinity.
+So e_n = 0, 0, 32, ≈1,280: the 'extra' critical points are born at infinity in the complex group, which is why no
+real-geometry count (Morse theory on compact SO(n)) sees them. *(Numerical homotopy; G33.)*
+
 ## Result 3. The entropy (Open Problem 2)
 
 **Theorem 3 (splitting).** At every complex-symmetric realization (balanced or not), T\*T restricted to u(n) is
@@ -201,6 +228,23 @@ n = 800 (0/4, stuck at 0.013–0.020) or n = 1,600 (0/2, 0.016–0.017)**. Itera
 wall-clock crossover with Ho–Kalman would need a better optimizer than plain gradient descent (a loss-aware preconditioner,
 since the T\*T 'natural gradient' is already what plain GD does; see the scaling note in NOTEBOOK.md). Caveat: the truth,
 initialization and noise differ from A.4's unpublished setup.
+
+**The growth is the optimizer's, not the problem's (G30, confirmed).** Same data, same seeds, same 1e-2 target, with a
+matrix-free Levenberg–Marquardt step: (JᴴJ + λI)x = −g solved by ≤ 25 conjugate-gradient steps, Jv by forward-mode
+recursion and Jᴴu by the same costate pass as the gradient (Jv checked against finite differences to 6e-11, adjoint
+identity to 3e-16). Cost is counted in gradient-equivalents (one forward plus one adjoint pass; a CG step is one unit):
+
+| n | GN reached | GN cost (median, range) | GN outer steps | plain GD iterations |
+|---|---|---|---|---|
+| 100 | 2/2 | ~200 (121–272) | 11–21 | 2,950–3,325 |
+| 200 | 4/4 | 208 (166–250) | 14–22 | 5,450–27,350 |
+| 400 | 4/4 | 189 (121–262) | 11–19 | 3,675–13,525 |
+| 800 | 4/4 | 248 (182–343) | 15–23 | fails at 30,000 (0/4) |
+| 1,600 | 4/4 | 161 (114–204) | 11–17 | fails at 30,000 (0/2) |
+
+Cost is flat in n, 15–100× below plain GD where GD converges at all; wall-clock at n = 1,600 is 16–29 s against
+~79 min for a failed GD run. So A.4's iteration growth on structured systems is a conditioning effect that a
+second-order, still O(n)-per-pass, optimizer removes. Total work is O(n·K) = O(n²) per pass for K = 2n Markov parameters.
 
 ## Negative results (honest outcomes)
 
