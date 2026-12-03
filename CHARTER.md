@@ -1,6 +1,8 @@
 # Overnight charter: Kempf–Ness open problems
 
-Claude re-reads this file at the start of every work cycle (at least once an hour).
+Claude re-reads this file at the start of every work cycle (at least once an hour). **After any interruption
+(compressed context, new session, lost connection), read `RESUME.md` first**: it says what is running, where
+outputs go, how to relaunch, and what is next.
 `audit.py` checks the numeric rules automatically. The rules don't change during the night.
 
 ## Courage
@@ -74,5 +76,6 @@ Let us make courage a habit of thought. Let us regularly renew our sense of what
 
 - `NOTEBOOK.md` has the time log, the guess log, and running notes. New entries are added at the
   bottom; earlier entries are never edited (a correction goes in as a new entry).
+- `RESUME.md` is rewritten every cycle with the current state (running jobs, pending outcomes, next steps).
 - `git commit` after every cycle, so the history shows what was written when.
 - `audit.py` appends its result to `AUDIT.log` every cycle.
