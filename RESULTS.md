@@ -92,6 +92,16 @@ algebraic expressions. **The only non-explicit step left in Open Problem 1 is th
 (λ, R) ↦ (x, y, u, v)**: diagonalizing the Hermitian part of the balanced A. (*numeric* n ≤ 6: balanced to 1e-13,
 converse to 6e-15, Jacobian full rank.)
 
+**Theorem 2‴ (explicit quotient metric).** In the symmetric gauge every holomorphic coordinate lift ∂v/∂(λ, R) is even
+under τ, while T(sym(n,ℂ)) is odd. So the horizontal projection only removes the o(n,ℂ) directions:
+
+  h = G_V − W (T_o\*T_o)⁻¹ W\*,  G_V = diag( E ∘ E⁻ᵀ , (E + E⁻ᵀ) / (4 ψ̄ψᵀ) ),  E = exp(iA), ψ = √R,
+
+where W collects the inner products of the lifts with T(o(n,ℂ)). At n = 2, o(2,ℂ) is one-dimensional, so h is the explicit
+lift Gram matrix minus a **rank-one** correction, all elementary in τ, λ, √R. That gives an explicit metric at a generic
+(non-normal) point, the stated purpose of Open Problem 1. (*proof* of the structure; *numeric* n = 2: 7.6e-15 against the
+directly computed quotient metric.)
+
 ## Result 3. The entropy (Open Problem 2)
 
 **Theorem 3 (splitting).** At every complex-symmetric realization (balanced or not), T\*T restricted to u(n) is
@@ -164,5 +174,8 @@ det h = |V(λ)|² / (2ⁿ ∏|R_μ| · det(T\*T | o(n))). At n = 2: det h = |Δ|
 
 ## In progress at the time of writing
 
-- **G17 (Open Problem 1, n = 3):** is there a closed form in radicals? Critical points of 𝒦 at n = 3: at least 19 complex.
-  The Galois group is being computed by numerical monodromy (n = 2 pipeline validated: S₄).
+- **G17 (Open Problem 1, n = 3): inconclusive.** Is the balanced point expressible in radicals at n = 3? The generic
+  critical system has **at least 64** complex solutions (n = 2: exactly 4, Galois group S₄, validated two ways). Four
+  approaches with numpy/sympy failed to get the Galois group: Gröbner mod p (too slow), affine and projective monodromy
+  (30–40 of 50–60 paths fail per loop), and a saturation variable (badly scaled). A real homotopy-continuation package
+  (HomotopyContinuation.jl, Bertini or msolve) should settle it; installing one needs your OK.
