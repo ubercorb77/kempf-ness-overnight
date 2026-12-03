@@ -23,6 +23,7 @@ Rules: see CHARTER.md. New entries are added at the bottom; earlier entries are 
 | 2026-12-03 04:10 | 2026-12-03 04:12 | moonshot | OP1 | G26 boundary, RESULTS summary, G17 attempt 5 (tracker fix), Thm 2''' check n=3,4 |
 | 2026-12-03 04:14 | 2026-12-03 04:28 | moonshot | OP1 | RESUME.md; msolve install; G17 settled (S_24) |
 | 2026-12-03 04:28 | 2026-12-03 04:31 | moonshot | OP1 | G27 n=4 msolve, irreducibility analysis; G23 record |
+| 2026-12-03 04:31 | 2026-12-03 04:34 | moonshot | OP1 | G27 Galois analysis at n=4 (S_224); launch n=5 |
 
 Categories: `moonshot` (targets 1–2), `main` (targets 3–4), `check` (re-checking existing claims), `infra` (setup, tooling).
 
@@ -98,6 +99,7 @@ At every cycle and right after any result, answer two separate questions: (1) wh
 | 2026-12-03 04:12 | No change (loop started by user). Waiting on G17 attempt 5 (OP1), G25 banded study and G23 n = 128 (SCALE), all running in the background. | No new result since 04:12; all executable ambitious steps are running. | OP1: n = 3 Galois group (running). |
 | 2026-12-03 04:28 | OP1: push harder after G17 success: run msolve at n = 4 (degree and Galois group) to see whether non-solvability persists and how the degree grows (2: 4, 3: 24, 4: ?). | Result G17: no radical formula at n = 3 (Galois group S_24). User approved software installs (msolve installed). | This IS the most ambitious executable OP1 step: extend the impossibility to n = 4 and find the degree sequence. |
 | 2026-12-03 04:30 | Continue OP1 (G27, 30 more primes at n = 4 running). SCALE: G23 done; G25 banded still running. | Results: G23 confirmed (flat), G27 degree 224 (numeric guess falsified, Galois question pending). | OP1: settle S_224 at n = 4 (running) and look for a formula for the degree sequence 4, 24, 224. Chosen. |
+| 2026-12-03 04:34 | OP1 continues: msolve at n = 5 (one prime, background, cap ~2 h) for the next degree. Banded study (G25) still running. | Result G27: S_224 at n = 4, degree formula guess falsified. | OP1: n = 5 degree + Galois group (running); if too slow, stop at n = 4 and record. Chosen. |
 
 ## Notes
 
