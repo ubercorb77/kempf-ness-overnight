@@ -177,6 +177,24 @@ so x has 2ⁿ⁻¹ = 8 sign choices, likewise y, and the 32 = 8·8/2 escapes are
 at n = 5 is where x or y also kills the fourth moment (the unique Vandermonde point). *Status:* numerical; a proof would
 compute the critical points of the boundary ('initial') system on each stratum of the wonderful compactification of SO(n).
 
+**Lemma 7 (moment conditions at infinity; proof).** Let E be critical for f_ε(E) = tr(D_u E D_v Eᵀ) + ε·tr(bᵀE) on
+SO(n, ℂ), with u, v having distinct entries. If ε → 0 and ‖E‖ → ∞, every limit direction E∞ = lim E/‖E‖ satisfies
+
+  E∞ᵀ D_uᵏ E∞ = 0  and  E∞ D_vᵏ E∞ᵀ = 0  for k = 0, 1, 2.
+
+More precisely, if ‖E‖ ~ ε^(−g) then Eᵀ D_uᵏ E / ‖E‖² = O(ε^(k − g(k−2))), so the k-th moment vanishes in the limit whenever
+k < 2g/(g − 1).
+*Proof.* Criticality means EᵀG is symmetric for G = 2D_uED_v + εb, i.e. [Y, D_v] = −(ε/2)(Eᵀb − bᵀE) with Y = EᵀD_uE.
+Hence Y_ij(v_j − v_i) = O(ε‖E‖), so the off-diagonal part of Y is O(ε‖E‖). Y has the fixed spectrum {u_i} (Eᵀ = E⁻¹), so by
+Gershgorin (each connected union of m discs holds m eigenvalues) every diagonal entry lies within O(nε‖E‖) of some u_i, and
+‖Y‖ = O(ε‖E‖ + 1). Since EEᵀ = I, Yᵏ = EᵀD_uᵏE, so EᵀD_uᵏE = O((ε‖E‖ + 1)ᵏ); dividing by ‖E‖² gives the bound, and k = 0 is
+exact (EᵀE = I). The second family follows from the equivalent condition 'GEᵀ symmetric' with Z = ED_vEᵀ. ∎
+
+This is what the numerics show: the ε⁻³ stratum kills moments k = 0, 1, 2 (2g/(g−1) = 3), the ε⁻² stratum also k = 3
+(2g/(g−1) = 4), and for a rank-one direction E∞ = x yᵀ the conditions read xᵀD_uᵏx = yᵀD_vᵏy = 0. At n = 4 three such
+conditions pin x to the 2ⁿ⁻¹ Vandermonde sign classes, which is why e₄ is a pure count of sign pairs. A general formula for
+e_n still needs (i) why g ≤ 3 and (ii) how many critical points sit over each admissible direction.
+
 **Contrast: generic weights keep everything finite (G38).** For the generic weighted problem Σ aᵢⱼEᵢⱼ² + tr(bᵀE) the same
 degeneration b → 0 loses nothing (every path has exponent 0 at n = 3 and 4). The limits are block-structured: rows and
 columns split into matched blocks, each block a 'full' critical point (no zero entries) on O(k). Blocks of size 2 never
