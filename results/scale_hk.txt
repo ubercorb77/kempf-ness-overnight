@@ -2,14 +2,14 @@
 {"n": 400, "seed": 1, "hk_sec": 0.05, "hk_err_full": Infinity, "hk_err_best": 0.0004246003856622845, "hk_best_r": 50, "r_auto": 6, "hk_err_auto": 0.0016289350108753995, "gn_sec": 1.8, "gn_cost": 121, "gn_err": 0.009719390152454516}
 {"n": 800, "seed": 0, "hk_sec": 0.35, "hk_err_full": Infinity, "hk_err_best": 0.0003388487669068417, "hk_best_r": 100, "r_auto": 6, "hk_err_auto": 0.0010115122844437624, "gn_sec": 12.0, "gn_cost": 251, "gn_err": 0.009275951247994426}
 {"n": 800, "seed": 1, "hk_sec": 0.33, "hk_err_full": NaN, "hk_err_best": 0.0003902997099872754, "hk_best_r": 100, "r_auto": 7, "hk_err_auto": 0.0006439296662494791, "gn_sec": 8.6, "gn_cost": 182, "gn_err": 0.009853568415223887}
-/Users/corbin/Desktop/classes/math-folklore/kempf-ness-overnight/scripts/scale_gn.py:67: RuntimeWarning: overflow encountered in square
+scripts/scale_gn.py:67: RuntimeWarning: overflow encountered in square
   L2 = np.sum(abs(forward(d2, B2, C2, K)[1] - h) ** 2); cost += 1
-/Users/corbin/Desktop/classes/math-folklore/kempf-ness-overnight/.venv/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:83: RuntimeWarning: overflow encountered in reduce
+.venv/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:83: RuntimeWarning: overflow encountered in reduce
   return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
 {"n": 1600, "seed": 0, "hk_sec": 3.62, "hk_err_full": NaN, "hk_err_best": 0.0003653713367931026, "hk_best_r": 200, "r_auto": 7, "hk_err_auto": 0.0011618042227033382, "gn_sec": 25.5, "gn_cost": 180, "gn_err": 0.0030906978833056945}
 {"n": 1600, "seed": 1, "hk_sec": 3.78, "hk_err_full": NaN, "hk_err_best": 0.00037321577264496985, "hk_best_r": 200, "r_auto": 6, "hk_err_auto": 0.0016836765753704317, "gn_sec": 20.2, "gn_cost": 142, "gn_err": 0.004527179944877721}
-/Users/corbin/Desktop/classes/math-folklore/kempf-ness-overnight/scripts/scale_gn.py:67: RuntimeWarning: overflow encountered in square
+scripts/scale_gn.py:67: RuntimeWarning: overflow encountered in square
   L2 = np.sum(abs(forward(d2, B2, C2, K)[1] - h) ** 2); cost += 1
-/Users/corbin/Desktop/classes/math-folklore/kempf-ness-overnight/.venv/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:83: RuntimeWarning: overflow encountered in reduce
+.venv/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:83: RuntimeWarning: overflow encountered in reduce
   return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
 {"n": 3200, "seed": 0, "hk_sec": 44.76, "hk_err_full": NaN, "hk_err_best": 0.0003548655936843596, "hk_best_r": 400, "r_auto": 7, "hk_err_auto": 0.0006795202219264555, "gn_sec": 166.6, "gn_cost": 190, "gn_err": 0.00675600011953584}

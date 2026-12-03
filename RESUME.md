@@ -17,7 +17,7 @@ Nothing else needs re-deriving: results and proofs are in RESULTS.md, the full h
 
 ## Phone view (user asked 05:00)
 
-- Public link (live while it runs): https://frozen-default-foam-dressing.trycloudflare.com/index.html
+- Public link (live while it ran): a Cloudflare quick tunnel, URL omitted here
 - Pages are built by `.venv/bin/python scripts/build_site.py` into `site/` (git-ignored). **Rebuild at the end of every cycle.**
 - Served by `scripts/serve_site.py 8741` (127.0.0.1 only, no-store caching); tunnel `cloudflared tunnel --no-autoupdate --url http://127.0.0.1:8741`.
 - PIDs: server 58634, tunnel 58641, watchdog 58681 (scratchpad `watchdog.sh`); both close automatically Fri Dec 4 05:03.

@@ -12,21 +12,21 @@ adjoint check <u, Jv> vs <J^H u, v>: rel err 3.0e-16
 {"n": 800, "seed": 1, "outer": 15, "cost": 182, "err": 0.009853568415223887, "sec": 8.4}
 {"n": 800, "seed": 2, "outer": 19, "cost": 245, "err": 0.007832862297810078, "sec": 11.4}
 {"n": 800, "seed": 3, "outer": 23, "cost": 343, "err": 0.00947621276837035, "sec": 16.2}
-/Users/corbin/Desktop/classes/math-folklore/kempf-ness-overnight/scripts/scale_gn.py:67: RuntimeWarning: overflow encountered in square
+scripts/scale_gn.py:67: RuntimeWarning: overflow encountered in square
   L2 = np.sum(abs(forward(d2, B2, C2, K)[1] - h) ** 2); cost += 1
-/Users/corbin/Desktop/classes/math-folklore/kempf-ness-overnight/.venv/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:83: RuntimeWarning: overflow encountered in reduce
+.venv/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:83: RuntimeWarning: overflow encountered in reduce
   return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
 {"n": 1600, "seed": 0, "outer": 15, "cost": 180, "err": 0.0030906978833056945, "sec": 25.3}
 {"n": 1600, "seed": 1, "outer": 12, "cost": 142, "err": 0.004527179944877721, "sec": 19.9}
 {"n": 1600, "seed": 2, "outer": 17, "cost": 204, "err": 0.0042756797916450266, "sec": 28.8}
-/Users/corbin/Desktop/classes/math-folklore/kempf-ness-overnight/scripts/scale_banded.py:17: RuntimeWarning: overflow encountered in multiply
+scripts/scale_banded.py:17: RuntimeWarning: overflow encountered in multiply
   y = d[1] * x
-/Users/corbin/Desktop/classes/math-folklore/kempf-ness-overnight/scripts/scale_banded.py:17: RuntimeWarning: invalid value encountered in multiply
+scripts/scale_banded.py:17: RuntimeWarning: invalid value encountered in multiply
   y = d[1] * x
-/Users/corbin/Desktop/classes/math-folklore/kempf-ness-overnight/scripts/scale_banded.py:18: RuntimeWarning: invalid value encountered in multiply
+scripts/scale_banded.py:18: RuntimeWarning: invalid value encountered in multiply
   y[1:] += d[0] * x[:-1]
-/Users/corbin/Desktop/classes/math-folklore/kempf-ness-overnight/scripts/scale_banded.py:19: RuntimeWarning: invalid value encountered in multiply
+scripts/scale_banded.py:19: RuntimeWarning: invalid value encountered in multiply
   y[:-1] += d[2] * x[1:]
-/Users/corbin/Desktop/classes/math-folklore/kempf-ness-overnight/scripts/scale_banded.py:19: RuntimeWarning: invalid value encountered in add
+scripts/scale_banded.py:19: RuntimeWarning: invalid value encountered in add
   y[:-1] += d[2] * x[1:]
 {"n": 1600, "seed": 3, "outer": 11, "cost": 114, "err": 0.007242840468497568, "sec": 15.6}
