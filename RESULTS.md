@@ -75,6 +75,23 @@ SO(n,ℂ)/SO(n) in Pos(n), which is the principled reduced basis Remark 3.12 ask
 (*numeric* n = 3, 4: 1.5e-12), and dist(normal flat, m) = arccosh(Σ|R_μ|/|ΣR_μ|). But the balanced point does **not**
 travel along a geodesic as the poles are scaled when n ≥ 3 (falsified; 6–30% deviation).
 
+**Theorem 2′ (rank-two commutator form).** Write a complex-symmetric realization as A = X + iY, B = u + iv
+(X, Y real symmetric, u, v real, C = Bᵀ). Then µ = 2i([Y, X] + vuᵀ − uvᵀ), so it is balanced **iff [X, Y] = vuᵀ − uvᵀ**.
+Thus balanced SISO systems form the zero-level symplectic reduction T\*(Sym(n,ℝ) × ℝⁿ) //₀ O(n) (moment map
+[X, Y] + u∧v), a Kazhdan–Kostant–Sternberg-type reduction of the kind that produces Calogero–Moser systems.
+(*proof*, two lines; *numeric* n ≤ 6: rank exactly 2, residual 1e-14.)
+
+**Theorem 2″ (explicit Calogero–Moser coordinates on the balanced locus).** For real x (distinct), y, u, v ∈ ℝⁿ,
+
+  A = diag(x) + i( diag(y) + [ (v_i u_j − u_i v_j)/(x_i − x_j) ]_{i≠j} ),  B = u + iv,  C = Bᵀ
+
+is balanced, and every balanced SISO realization (with the Hermitian part of A having distinct eigenvalues) is
+unitarily equivalent to exactly one such triple, up to permutations and sign flips of (x, y, u, v). So Σₙ has explicit
+generic real coordinates (x, y, u, v) ∈ ℝ⁴ⁿ in which Γ, the quotient metric, the flows and the entropy are explicit
+algebraic expressions. **The only non-explicit step left in Open Problem 1 is the inverse spectral map
+(λ, R) ↦ (x, y, u, v)**: diagonalizing the Hermitian part of the balanced A. (*numeric* n ≤ 6: balanced to 1e-13,
+converse to 6e-15, Jacobian full rank.)
+
 ## Result 3. The entropy (Open Problem 2)
 
 **Theorem 3 (splitting).** At every complex-symmetric realization (balanced or not), T\*T restricted to u(n) is
