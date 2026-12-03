@@ -1,0 +1,11 @@
+n=3: 62 solutions at the base point (344s)
+  loop 0: discovered a NEW solution (now 63)
+  loop 0: incomplete or non-bijective (40 failed tracks), skipped
+  loop 1: discovered a NEW solution (now 64)
+  loop 1: incomplete or non-bijective (40 failed tracks), skipped
+  loop 2: discovered a NEW solution (now 65)
+  loop 2: incomplete or non-bijective (40 failed tracks), skipped
+  loop 3: discovered a NEW solution (now 66)
+  loop 3: incomplete or non-bijective (40 failed tracks), skipped
+  loop 4: discovered a NEW solution (now 67)
+  loop 4: incomplete or non-bijective (40 failed tracks), skipped
