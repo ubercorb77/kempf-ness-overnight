@@ -43,12 +43,12 @@ Run relaunches with the Bash tool's `run_in_background`, so their completion wak
 - **06:20-06:43:** G36/G37: solutions at infinity are rank-one isotropic escapes on the Vandermonde base locus; strata n=4: 192+32, n=5: 1920+1024+256. G38: generic weights keep all points finite, block decomposition with C_1..C_4 = 2, 0, 32, 512. G31 done (Ho-Kalman wins this benchmark).
 - **07:00-08:05:** generic n=5 = 57216 (G35, G39 falsified), G40 block decomposition confirmed; G42 n=4 escape pairing verified; Lemma 7 PROVED (G43); n=6: d_6 >= 73382 (G34 partial; A224800 falsified).
 - **08:05-09:41:** Thm 8 (escape-rate bound; d_2 = 4, d_3 = 24 proved), Cor 8.1 (n = 4 escape directions), G46 (parity = det), proof roadmap in RESULTS.
-- **Still running after the run:** G44, n = 6 rerun + trace test (PID 78472, `results/op1_hc_n6b.txt`). If it reports 73382 and `trace test: true`, d_6 = 73382 is certified; if more, the first run was incomplete. Stop it with `kill 78472` after checking `ps -p 78472 -o args`. Done: G23 (dense flat), G25 (banded GD grows, falsified), G28 (n = 5 degree 3200), G29 conjecture d_n = 2^(2n-3)((n-1)!+1). When a job finishes: fill in the outcome (`log.py outcome`), update RESULTS.md,
+- **G44 done (09:47):** n = 6 rerun found 73440 > 73382 (first run incomplete); d_6 >= 73440, uncertified. Trace test did not run (wrong kwargs for this HC version); solutions saved in `results/op1_sols_n6_b.jls`. Next: `verify_solution_completeness(F, sols, params)` with this HC version's signature, or continue monodromy from the saved solutions.
   add a decision-log review, commit, audit.
 
 ## Next steps (in order)
 
-0. When G44 finishes: record its outcome (`log.py outcome G44 ...`), update RESULTS (Thm 2⁗ paragraph, roadmap table, morning summary).
+0. Certify d_6: trace test on `results/op1_sols_n6_b.jls` (check the HC API first) or continue monodromy from it.
 1. When G34/G35 finish: record outcomes, update RESULTS (Thm 2⁵ block and Result 5), decision-log review, commit, rebuild site.
 3. Then, by importance rank: OP1 (any new executable angle on the inverse map), then OP5 (geodesics with the explicit
    metric), then OP4. Every switch needs a logged reason.

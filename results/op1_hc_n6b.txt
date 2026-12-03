@@ -1,0 +1,2 @@
+n=6 (seed 1000+n): monodromy found 73440 solutions in 6117.0 s; heuristic_stop
+trace test failed to run: MethodError(Core.kwcall, ((threading = true, show_progress = false), HomotopyContinuation.verify_solution_completeness, System of length 36 ...) [error detail truncated: the 116 MB system printout was removed]

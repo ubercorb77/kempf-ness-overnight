@@ -18,7 +18,7 @@ Scripts are in `scripts/`; the timestamped record is `NOTEBOOK.md`, `AUDIT.log` 
    of a **Brockett function plus a linear term** on SO(n, ℂ) (Thm 2⁵). Degenerating the linear term gives
    **d_n = 2ⁿ⁻¹·n! + e_n**, where e_n counts critical points born at infinity. These escapes must kill three weighted moments
    (Lemma 7) and grow at least like ε^(−(n−1)/(n−3)) (Thm 8), so **e₂ = e₃ = 0 and d₂ = 4, d₃ = 24 are proved**. Counts:
-   4, 24, 224 (= 192 + 32), 3,200 (= 1,920 + 1,024 + 256), and **d₆ ≥ 73,382** (numerical; an independent rerun with a trace test was still running at 10:00, output in `results/op1_hc_n6b.txt`).
+   4, 24, 224 (= 192 + 32), 3,200 (= 1,920 + 1,024 + 256), and **d₆ ≥ 73,440** (numerical lower bound: two independent monodromy runs stopped at 73,382 and 73,440, so neither saturated reliably; uncertified).
 2. **Open Problem 2 (entropy):** T\*T splits along o(n) ⊕ i·sym(n) and the i·sym half is exactly 2ⁿ·∏|R|·|V(λ)|² (Thms 3, 4);
    exact at n = 2 (Thm 5). The remaining o(n) factor is the Hessian of the same reduced problem, so it inherits #1's structure.
 3. **Open Problem 3 resolved:** det_ℂ(T\*T)·det h = |V(λ)|⁴ exactly (Thm 6), so Ric(g) = 2i∂∂̄S off the discriminant.
@@ -29,7 +29,7 @@ accurate on these low-effective-order benchmarks (to n = 3,200).
 
 **Falsified tonight (kept on record):** generic-weight invariance of the degree (G32), two OEIS-suggested closed forms (A321526 at
 n = 5, A224800 at n = 6), my power-of-two guess for the generic full counts (G39), banded GD flatness (G25), and others in
-NOTEBOOK.md. **The degree formula d_n = 2^(2n−3)((n−1)! + 1) is a fit to four terms and is probably wrong** (d₆ ≥ 73,382 vs 103,424 predicted; not excluded).
+NOTEBOOK.md. **The degree formula d_n = 2^(2n−3)((n−1)! + 1) is a fit to four terms and is probably wrong** (d₆ ≥ 73,440 vs 103,424 predicted; not excluded).
 
 **Best next steps:** (a) certify d₆ (trace test); (b) prove an upper bound on the escape exponent and count the branches over
 each admissible direction, which would give e_n and a formula for d_n; (c) the o(n) entropy factor via the same degeneration.
@@ -151,7 +151,7 @@ directly computed quotient metric.)
 **Theorem 2⁗ (no formula in radicals at n = 3 and n = 4).** At n = 3 the critical points of the reduced energy 𝒦 (Cayley
 coordinates, saturated by det(I − X) ≠ 0) are the 24 roots of an irreducible eliminant over ℚ(data), whose Galois group
 is the full symmetric group S₂₄. So the balanced point is algebraic of degree 24 but **not expressible in radicals**. (The degree 24 is now also proved by hand: Theorem 8.)
-At n = 2 the same computation gives degree 4 and S₄, matching Theorem 1's quartic. **At n = 4 the degree is 224 and the Galois group is S₂₂₄** (30 primes: the patterns leave no rational factor; 139- and 131-cycles plus odd patterns). **At n = 5 the degree is 3200** (one prime; Galois group not computed). Degree sequence 4, 24, 224, 3200, which fits d_n = 2^(2n−3)·((n−1)! + 1) exactly (a fit to four points, predicting 103,424 at n = 6). **At n = 6, monodromy (HomotopyContinuation.jl, 107 min) finds 73,382 critical points before its heuristic stop, so d₆ ≥ 73,382.** This rules out OEIS A224800 (which matches 4, 24, 224, 3200 and continues 70,144); it does not rule out 103,424, but the run levelled off far below it. Because 73,382 = 2·36,691 breaks the 2-adic pattern of the earlier terms, completeness is being checked by an independent run plus a trace test (G44).
+At n = 2 the same computation gives degree 4 and S₄, matching Theorem 1's quartic. **At n = 4 the degree is 224 and the Galois group is S₂₂₄** (30 primes: the patterns leave no rational factor; 139- and 131-cycles plus odd patterns). **At n = 5 the degree is 3200** (one prime; Galois group not computed). Degree sequence 4, 24, 224, 3200, which fits d_n = 2^(2n−3)·((n−1)! + 1) exactly (a fit to four points, predicting 103,424 at n = 6). **At n = 6, two independent monodromy runs (HomotopyContinuation.jl, ~105 min each) stop heuristically at 73,382 and 73,440 critical points, so d₆ ≥ 73,440 and the true value is not yet known.** This rules out OEIS A224800 (which matches 4, 24, 224, 3200 and continues 70,144); it does not rule out 103,424, but the run levelled off far below it. The second run finding more shows these heuristic stops undercount; a trace test (solutions saved in `results/op1_sols_n6_b.jls`) or longer monodromy is needed (G44).
 *Method:* msolve (exact Gröbner bases / rational parametrization over 𝔽_p) for 30 primes and two data sets; the
 eliminant's degree is 24 at every prime. Its factorization patterns are Frobenius cycle types: a pattern (24) gives
 irreducibility and an odd permutation; (13, 7, 2, 1, 1) (seed 1) and (17, 4, 1, 1, 1) (seed 2) give a 13- or 17-cycle
@@ -258,7 +258,7 @@ and 3. Still open: an upper bound on the exponent and the number of branches per
 | n = 4: exactly one branch per direction, sign det E = parity, so e₄ = 32 | numerical (G42, G46); needs a local lemma |
 | upper bound g ≤ 3 for all n | numerical (n = 4, 5); open |
 | strata for n ≥ 5 (n = 5: 1,024 at g = 3, 256 at g = 2) | numerical; directions not yet resolved (needs ε ≪ 0.02) |
-| d₆ | ≥ 73,382 (numerical lower bound); independent rerun + trace test was still running at 10:00 |
+| d₆ | ≥ 73,440 (two heuristic-stop monodromy runs: 73,382 and 73,440); uncertified |
 
 A natural tool for the missing steps is the wonderful (De Concini–Procesi) compactification of SO(n), whose boundary strata
 are indexed by subsets of simple roots. My unverified expectation: the rank-one isotropic escapes lie over one boundary
