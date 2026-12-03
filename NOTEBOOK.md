@@ -38,6 +38,7 @@ Rules: see CHARTER.md. New entries are added at the bottom; earlier entries are 
 | 2026-12-03 07:44 | 2026-12-03 07:44 | moonshot | OP1 | Lemma 7 (moment conditions at infinity) proved and written up |
 | 2026-12-03 07:44 | 2026-12-03 08:05 | moonshot | OP1 | G34 n = 6 result recorded; launched independent rerun + trace test (G44) |
 | 2026-12-03 08:05 | 2026-12-03 08:06 | moonshot | OP1 | Theorem 8: escape-rate bound, d_2 and d_3 proved |
+| 2026-12-03 08:06 | 2026-12-03 08:07 | moonshot | OP1 | Corollary 8.1; morning summary draft |
 
 Categories: `moonshot` (targets 1–2), `main` (targets 3–4), `check` (re-checking existing claims), `infra` (setup, tooling).
 
@@ -184,3 +185,5 @@ At every cycle and right after any result, answer two separate questions: (1) wh
 **06:55** G40 first pass (06:55): generic n = 5, all 57216 paths finite as b -> 0 (exponent 0 for every path, 0 failures). Raw block types at eps = 0.02 with a 0.05 threshold: (5) 31325, (4,1) 13997, (3,1,1) 9803 + (3,2) 171, singleton-like 1668 + 240 + 12 = 1920 exactly (= 2^4 5!). The non-singleton classes are blurred by O(eps) entries crossing the threshold; rerunning with linear extrapolation to eps = 0.
 
 **07:43** n = 5 escape directions (07:5x, op1_pairs5.jl): INCONCLUSIVE. At eps = 0.02 the x, y directions of the 1033 eps^-3 escapes are not yet converged (806 'distinct' x directions at tolerance 2e-2; only 35 with a near-zero coordinate), and the 257 eps^-2 escapes show 154 distinct x where 16 Vandermonde sign classes are expected. Clean limits need eps << 0.02 with endgames; not pursued tonight.
+
+**08:07** 08:1x Corollary 8.1 (proof): at n = 4 escapes are rank one along Vandermonde sign pairs (<= 64 directions); with G42's numerics (32 used, one each) this leaves only the local branch count to make d_4 = 224 a theorem.
