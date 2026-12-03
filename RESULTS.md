@@ -151,6 +151,11 @@ det h = |V(λ)|² / (2ⁿ ∏|R_μ| · det(T\*T | o(n))). At n = 2: det h = |Δ|
 - **Symmetric parametrization for training (G18).** Exact and invariant under gradient descent, but 1.8–2.6× more
   iterations than the full parametrization (n = 8, 16, 32; 6 seeds each) and only 7–11% cheaper per step, so net
   1.6–2.4× slower to 1e-2 recovery.
+- **Fitting in CM coordinates (G22).** 4n parameters, no gauge redundancy, every iterate balanced, but plain gradient
+  descent reaches 1e-2 in 0 of 8 runs (vs about 1,000 iterations for the full parametrization). Diagnosed obstacle: the locus
+  where Re A has a repeated eigenvalue is codimension 2 in Σ but appears as the codimension-1 wall x_i = x_j in the chart.
+  Iterates are driven into the wall (gap 1e-3 → 1e-5) and the step size collapses (1e-7 to 1e-10). CM coordinates are good
+  for formulas and bad for optimization.
 
 - **Integrability (G12).** The gradient flow of the SISO Markov-fit loss (n = 2) has no polynomial conserved quantity
   of degree ≤ 4 beyond polynomials in µ (exhaustive null-space search; dimensions 4, 4, 14 exactly). Parked.
