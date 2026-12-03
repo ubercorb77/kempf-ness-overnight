@@ -124,7 +124,7 @@ directly computed quotient metric.)
 **Theorem 2⁗ (no formula in radicals at n = 3 and n = 4).** At n = 3 the critical points of the reduced energy 𝒦 (Cayley
 coordinates, saturated by det(I − X) ≠ 0) are the 24 roots of an irreducible eliminant over ℚ(data), whose Galois group
 is the full symmetric group S₂₄. So the balanced point is algebraic of degree 24 but **not expressible in radicals**.
-At n = 2 the same computation gives degree 4 and S₄, matching Theorem 1's quartic. **At n = 4 the degree is 224 and the Galois group is S₂₂₄** (30 primes: the patterns leave no rational factor; 139- and 131-cycles plus odd patterns). Degree sequence so far: 4, 24, 224.
+At n = 2 the same computation gives degree 4 and S₄, matching Theorem 1's quartic. **At n = 4 the degree is 224 and the Galois group is S₂₂₄** (30 primes: the patterns leave no rational factor; 139- and 131-cycles plus odd patterns). **At n = 5 the degree is 3200** (one prime; Galois group not computed). Degree sequence 4, 24, 224, 3200, which fits d_n = 2^(2n−3)·((n−1)! + 1) exactly (a conjecture from four points; n = 6 would predict 103,424).
 *Method:* msolve (exact Gröbner bases / rational parametrization over 𝔽_p) for 30 primes and two data sets; the
 eliminant's degree is 24 at every prime. Its factorization patterns are Frobenius cycle types: a pattern (24) gives
 irreducibility and an odd permutation; (13, 7, 2, 1, 1) (seed 1) and (17, 4, 1, 1, 1) (seed 2) give a 13- or 17-cycle
