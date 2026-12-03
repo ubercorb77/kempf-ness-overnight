@@ -241,8 +241,7 @@ x_i = ±√z_i, z_i = 1/∏_{j≠i}(u_i − u_j), and y_j = ±√w_j likewise fo
 *Proof.* E∞ᵀE∞ = 0 makes the column space W of E∞ totally isotropic, and Lemma 7 makes it isotropic for D_u and D_u² too.
 For x ∈ W, x∘x lies in the kernel of the 3×4 Vandermonde matrix, which is spanned by z, so x is one of finitely many
 directions (±√z_i up to scale). A subspace of dimension ≥ 2 has infinitely many directions, so dim W = 1 and E∞ = x yᵀ; the
-same argument on rows gives y. ∎ Numerically exactly half of the 64 directions carry one escape each (G42), so e₄ = 32. A proof of
-'one branch per even-parity pair, none per odd' would make d₄ = 224 a theorem.
+same argument on rows gives y. ∎ Numerically every one of the 64 directions carries exactly one escaping branch in O(4, ℂ): the 32 with ∏(signs of x)·∏(signs of y) = +1 on SO(4) (G42) and the other 32 on the det = −1 component (G46), so e₄ = 32. A local lemma, 'one branch per admissible direction, with sign det E = parity', would make d₄ = 224 a theorem.
 
 The bound matches the numerics: at n = 4 every escape has exponent exactly 3 = (n−1)/(n−3); at n = 5 the exponents are 2 = (n−1)/(n−3)
 and 3. Still open: an upper bound on the exponent and the number of branches per stratum, which together would give e_n.
