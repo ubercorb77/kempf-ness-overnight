@@ -184,7 +184,10 @@ on O(k):
 
   2·g_n = Σ over set partitions {B₁,…,B_r} of the rows of (n! / ∏|B_i|!)·∏ C_{|B_i|},  C₁ = 2, C₂ = 0, C₃ = 32, C₄ = 512,
 
-which gives g₃ = (48 + 32)/2 = 40 and g₄ = (384 + 1024 + 512)/2 = 960, exactly the msolve counts. In the Brockett (rank-one) case full
+which gives g₃ = (48 + 32)/2 = 40 and g₄ = (384 + 1024 + 512)/2 = 960, exactly the msolve counts. At n = 5 monodromy finds
+g₅ = 57,216, all finite as b → 0, splitting (after extrapolation to ε = 0) as 1,920 diagonal + ≈12,800 of type 3+1+1 + ≈12,800 of type
+4+1 + ≈29,700 full, with no 2-blocks: the formula holds and gives C₅ = 59,392 = 2¹¹·29. (Two OEIS-suggested closed forms, Bell(n)·2^C(n,2)
+and my own power-of-two guess for C₅, both failed on this term: four-term fits are weak evidence.) In the Brockett (rank-one) case full
 blocks cannot exist at b = 0 (only signed permutations are critical), and those critical points go to infinity instead:
 that is where the gap between 4, 40, 960 and 4, 24, 224 comes from. *(Numerical homotopy, n = 3, 4; the C₂ = 0 step is proved.)*
 
