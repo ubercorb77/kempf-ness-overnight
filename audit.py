@@ -68,25 +68,60 @@ def audit(notebook: pathlib.Path, now: dt.datetime) -> tuple[bool, list[str]]:
             problems.append(f"unreadable guess-log row: {r}")
     stamps += [g[0] for g in guesses]
 
-    # portfolio: | item | status | reason | pick back up when |
+    # portfolio: | item | rank | status | reason | pick back up when |   (item = "CODE: description")
     portfolio = parse_table(text, "item")
-    statuses = {}
+    statuses, ranked_active = {}, []
     for r in portfolio:
-        item, status = r[0], (r[1].lower() if len(r) > 1 else "")
+        item = r[0]
+        code = item.split(":")[0].strip()
+        status = r[2].lower() if len(r) > 2 else ""
         statuses[status] = statuses.get(status, 0) + 1
         if status not in {"active", "parked", "dropped", "done"}:
             problems.append(f"portfolio item without a valid status: {item[:50]!r} ({status!r})")
+        try:
+            rank = int(r[1])
+        except (ValueError, IndexError):
+            problems.append(f"portfolio item without an importance rank: {item[:50]!r}")
+            continue
+        if status == "active":
+            ranked_active.append((rank, code))
     if not portfolio:
         problems.append("portfolio table missing or empty")
+    top2 = {code for _, code in sorted(ranked_active)[:2]}
 
-    # decision log: | time | decision | reason |
+    # decision log: | time | decision | reason | most ambitious option |  (4th cell required from RULE_AMBITION on)
+    RULE_AMBITION = t("2026-12-03 03:31")
     reviews = []
     for r in parse_table(text, "time"):
         try:
-            reviews.append(t(r[0]))
+            when = t(r[0])
         except (ValueError, IndexError):
             problems.append(f"unreadable decision-log row: {r[:1]}")
+            continue
+        reviews.append(when)
+        if when >= RULE_AMBITION and (len(r) < 4 or not r[3].strip()):
+            problems.append(f"review at {r[0]} does not name the most ambitious option")
     stamps += reviews
+
+    # time follows importance: >= 50% of time logged since the portfolio was created goes to the top-2 active
+    if reviews:
+        created = min(reviews)
+        since, top = 0.0, 0.0
+        for r in parse_table(text, "start"):
+            try:
+                a, b = t(r[0]), t(r[1])
+            except (ValueError, IndexError):
+                continue
+            if b <= created:
+                continue
+            m = (b - max(a, created)).total_seconds() / 60
+            since += m
+            if r[3].strip() in top2:
+                top += m
+        lines.append(f"since portfolio: {since:.0f} min, top-2 active {sorted(top2)} got "
+                     f"{(top / since if since else 0):.0%}")
+        if since >= 30 and top / since < 0.50:
+            problems.append(f"top-2 ranked active items got {top / since:.0%} < 50% of time since the portfolio was created")
 
     share = lambda c: minutes[c] / total if total else 0.0
     lines.append(f"logged {total/60:.2f} h | moonshot {share('moonshot'):.0%} | main {share('main'):.0%} "

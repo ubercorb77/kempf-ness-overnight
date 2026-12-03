@@ -10,6 +10,8 @@ Rules: see CHARTER.md. New entries are added at the bottom; earlier entries are 
 | 2026-12-03 02:45 | 2026-12-03 03:05 | infra | - | lab folder, charter, audit, venv |
 | 2026-12-03 03:05 | 2026-12-03 03:06 | moonshot | T1 | n=2 SISO closed form: derivation, numeric + 50-digit + symbolic verification |
 | 2026-12-03 03:05 | 2026-12-03 03:13 | moonshot | T1 | general-n geometry (G4-G7), det invariant (G8), coninvolution theorem + so(n) reduction (G9-G10) |
+| 2026-12-03 03:26 | 2026-12-03 03:28 | moonshot | INTEG | degree-4 conserved-quantity search (vectorized), finished |
+| 2026-12-03 03:28 | 2026-12-03 03:30 | infra | - | portfolio, decision log, ranks, audit extensions (user's two changes of plan) |
 
 Categories: `moonshot` (targets 1–2), `main` (targets 3–4), `check` (re-checking existing claims), `infra` (setup, tooling).
 
@@ -39,26 +41,29 @@ Risk: `bold` (a new result if true) or `safe`. Outcome: filled in after the test
 
 Every candidate problem, with its current status. A status changes only together with a decision-log entry giving the reason.
 
-| item | status | reason | pick back up when |
-|---|---|---|---|
-| §10 #1: closed form for Γ off the diagonal | active | n = 2 SISO solved exactly (G1–G4); general n reduced to n(n−1)/2 unknowns on so(n) (G9–G11) | (active) |
-| §10 #2: entropy at a general point, det T\*T on u(n) | active | G9–G11 give a complex-symmetric balanced realization; T\*T should split along o(n) ⊕ i·sym(n) | (active) |
-| §10 #3: pluriharmonicity away from Δ | parked | needs Γ explicit off the diagonal or a formula from #2 (note: Γ is explicit at n = 2, so G13 is testable there; logged, not yet tested) | #2 gives a formula, or the n = 2 test (G13) becomes the most meaningful next step |
-| §10 #4: MIMO version of Thm 6.2 | parked | incremental | a MIMO closed form appears (e.g. through the G11 reduction) |
-| §10 #5: geodesics and d_g on Σ | parked | needs the explicit metric | #2 or #3 yields an explicit metric |
-| Integrability (old target 2) | parked | weak bet: the §7.2 Calogero–Moser link is the spectrum of one operator in one example, not dynamics; conserved-quantity search: nothing beyond µ up to degree 4 (G12 falsified) | the search finds a conserved quantity beyond µ |
-| Scaling question (target 3) | active | practical target; new idea: train in the complex-symmetric parametrization (G11 corollary), plus T\*T natural gradient | (active) |
+| item | rank | status | reason | pick back up when |
+|---|---|---|---|---|
+| OP1: §10 #1 closed form for Γ off the diagonal | 1 | active | n = 2 SISO solved exactly (G1–G4); general n reduced to n(n−1)/2 unknowns on so(n) (G9–G11) | (active) |
+| OP2: §10 #2 entropy at a general point, det T\*T on u(n) | 2 | active | G9–G11 give a complex-symmetric balanced realization; T\*T should split along o(n) ⊕ i·sym(n) (G14, G15) | (active) |
+| SCALE: scaling question (A.4) | 3 | active | practical target; new idea: train in the complex-symmetric parametrization (G11 corollary), plus T\*T natural gradient | (active) |
+| OP3: §10 #3 pluriharmonicity away from Δ (Ric = 2i∂∂̄S) | 4 | parked | needs Γ explicit off the diagonal or a formula from #2 (Γ is explicit at n = 2, so G13 is testable there; logged, not yet tested) | OP2 gives a formula, or the n = 2 test (G13) becomes the most ambitious step with a genuine chance |
+| OP5: §10 #5 geodesics and d_g on Σ | 5 | parked | needs the explicit metric | OP2 or OP3 yields an explicit metric |
+| INTEG: integrability (old target 2) | 6 | parked | weak bet: the §7.2 Calogero–Moser link is the spectrum of one operator in one example, not dynamics; conserved-quantity search: nothing beyond µ up to degree 4 (G12 falsified) | a conserved quantity beyond µ is found by other means |
+| OP4: §10 #4 MIMO version of Thm 6.2 | 7 | parked | incremental | a MIMO closed form appears (e.g. through the G11 reduction) |
+
+Rank = importance (which solution would matter most), set at 03:31 before more difficulty is known. Changing a rank needs a result-based reason in the decision log. Time-log targets use the item codes (OP1, OP2, SCALE, …; T1 = OP1, T2 = old integrability).
 
 Statuses: `active`, `parked`, `dropped`, `done`.
 
 ## Decision log
 
-At every cycle and right after any result: "what's the most meaningful problem I can make real progress on right now?" A decision is logged even when it is "no change".
+At every cycle and right after any result, answer two separate questions: (1) which problem's solution would matter most? (2) what is the most ambitious step on it that has a genuine chance? Every entry names the most ambitious option; choosing anything else needs a one-line reason in that column. Entries before 03:31 predate this rule.
 
-| time | decision | reason |
+| time | decision | reason | most ambitious option (and why not chosen, if not) |
 |---|---|---|
 | 2026-12-03 03:28 | Portfolio created (user's change of plan). Integrability demoted to parked; §10 #2 activated as target 2; G13 (§10 #3 at n = 2) parked untested; scaling stays active. Next: finish the degree-4 search (cheap), then §10 #2. | User direction: integrability was a weak bet; G9–G11 make the entropy determinant look tractable. |
 | 2026-12-03 03:29 | Integrability stays parked, now with an honest outcome: no conserved quantity beyond µ up to degree 4. Switch to §10 #2 (entropy). G13 stays parked untested. | Result: degree-4 null space is exactly the 14 polynomials in µ (t2_conserved.py, sv gap 5.8e-3 vs 1.6e-16); the pick-up condition for integrability was not met. |
+| 2026-12-03 03:29 | Review question replaced (user): importance and ambition decide, difficulty only shapes the angle of attack. Ranks set (see portfolio). Next: test pre-registered G14/G15 on OP2 (rank 2), then the most ambitious OP1 step. | Ranks by importance: OP1 unlocks the explicit metric and flows (and OP3, OP5); OP2 is the other half of the exact theory; SCALE decides practical value but is separable. | OP1: an exact solution of the reduced so(n) problem beyond n = 2 (stationarity equations in closed form, starting with n = 3). Not first because G14/G15 are already pre-registered and set up (one short test), and OP2 is also top-two; OP1 comes right after. |
 
 ## Notes
 

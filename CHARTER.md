@@ -49,10 +49,23 @@ Let us make courage a habit of thought. Let us regularly renew our sense of what
 
 - The full list of candidate problems, with status (`active` / `parked` / `dropped` / `done`), reason and
   pick-up condition, is the **Portfolio** table in `NOTEBOOK.md`.
-- ⚙ **Review the portfolio** at every cycle and right after any result lands: ask "what's the most
-  meaningful problem I can make real progress on right now?" and add a timestamped entry to the
-  **Decision log** in `NOTEBOOK.md`, even when the decision is "no change". A review is due at least
-  every 90 minutes.
+- ⚙ **Review the portfolio** at every cycle and right after any result lands, and add a timestamped
+  entry to the **Decision log** in `NOTEBOOK.md`, even when the decision is "no change". A review is due
+  at least every 90 minutes. Each review answers two separate questions:
+  1. Which problem's solution would matter most?
+  2. What is the most ambitious step on it that has a genuine chance?
+
+  Difficulty can shape the angle of attack, but it never decides which problem to work on. (The old
+  single question, "what's the most meaningful problem I can make real progress on right now?",
+  quietly rewarded tractability and was replaced at 03:31.)
+- ⚙ **Every review names the most ambitious option.** Choosing anything else needs a one-line reason
+  in that column: the burden of proof is on the safer choice. "Looks hard" is not a reason.
+- **Importance ranks.** Every portfolio item has an importance rank, set by how much its solution
+  would matter, not by how easy it looks. Changing a rank needs a result-based reason in the decision log.
+- **Parking a higher-ranked item for a lower-ranked one** requires naming the specific obstacle and at
+  least two distinct approaches that failed against it.
+- ⚙ **Time follows importance.** At least 50% of the time logged since the portfolio was created
+  (03:28) goes to the top two ranked active items (checked once 30 minutes have been logged since then).
 - ⚙ **Every portfolio item has a status.**
 - **No silent switches.** Nothing is dropped or parked without a decision-log entry, and every switch
   needs a reason: a result, a falsified guess, or at least about 30 minutes of honest effort.
