@@ -1,0 +1,26 @@
+start residual: 5.99150887551804e-15
+eps=0.3: 57216 successful of 57216
+eps=0.1: 57216 successful of 57216
+eps=0.05: 57216 successful of 57216
+eps=0.03: 57216 successful of 57216
+eps=0.02: 57216 successful of 57216
+growth exponents (|E| ~ eps^-g, rounded): [0 => 57216]
+raw exponent quantiles: [-0.18, -0.01, -0.0, 0.01, 0.18]
+distinct finite-limit patterns: 1039
+  XXXXX XXXXX XXXXX XXXXX XXXXX : 25396
+  XXXXX XXXXX XXXXX XXXXX XXXX. : 990
+  XXXXX X.XXX XXXXX XXXXX XXXXX : 657
+  XX.XX XX.XX XX.XX XX.XX ..X.. : 516
+  X.... .XXXX .XXXX .XXXX .XXXX : 516
+  XXX.X XXX.X XXX.X XXX.X ...X. : 514
+  .XXXX X.... .XXXX .XXXX .XXXX : 512
+  XXXX. XXXX. XXXX. ....X XXXX. : 512
+  .XXXX .XXXX .XXXX X.... .XXXX : 512
+  XXXX. XXXX. XXXX. XXXX. ....X : 507
+  XXXX. ....X XXXX. XXXX. XXXX. : 506
+  XXX.X XXX.X ...X. XXX.X XXX.X : 505
+  X.XXX .X... X.XXX X.XXX X.XXX : 502
+  XX.XX XX.XX XX.XX ..X.. XX.XX : 495
+  ....X XXXX. XXXX. XXXX. XXXX. : 495
+block types of finite limits: Pair{Any, Int64}[(5,) => 31325, (4, 1) => 13997, (3, 1, 1) => 9803, (1, 1, 1, 1, 1) => 1668, (2, 1, 1, 1) => 240, (3, 2) => 171, (2, 2, 1) => 12]
+julia --project=jl -t 2 scripts/op1_strata_generic.jl 5  1344.17s user 2.74s system 183% cpu 12:15.12 total

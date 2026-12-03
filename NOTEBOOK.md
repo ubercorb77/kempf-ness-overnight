@@ -31,6 +31,7 @@ Rules: see CHARTER.md. New entries are added at the bottom; earlier entries are 
 | 2026-12-03 06:32 | 2026-12-03 06:38 | moonshot | OP1 | G37 strata of solutions at infinity n = 4, 5; G31 recorded |
 | 2026-12-03 06:38 | 2026-12-03 06:41 | moonshot | OP1 | G38: generic-weight degeneration n = 3, 4 (block decomposition formula), G39 prediction for generic n = 5 |
 | 2026-12-03 06:41 | 2026-12-03 06:43 | moonshot | OP1 | G35/G39 outcomes recorded |
+| 2026-12-03 06:43 | 2026-12-03 06:56 | moonshot | OP1 | G40 generic n=5 stratification (first pass), extrapolated rerun |
 
 Categories: `moonshot` (targets 1–2), `main` (targets 3–4), `check` (re-checking existing claims), `infra` (setup, tooling).
 
@@ -166,3 +167,5 @@ At every cycle and right after any result, answer two separate questions: (1) wh
 **06:03** G30 first data (06:05): n = 100, Gauss-Newton/LM + CG reaches 1e-2 in 121 and 272 gradient-equivalents (11 and 21 outer steps) vs plain GD 3325 and 2950 iterations on the same seeds. Jv check 5.7e-11, adjoint identity 3e-16. n = 200..1600 x 4 seeds running.
 
 **06:19** OEIS (06:24): 4, 24, 224, 3200 also matches A224800 (column 0 of triangle A224798, defined by T^2 = T shifted; no combinatorial meaning given), which continues 70144 at n = 6, against 103424 from G29. G34 (monodromy n = 6) decides between them or neither. Generic sequence 4, 40, 960 matches A321526 = Bell(n) 2^C(n,2) (G35).
+
+**06:55** G40 first pass (06:55): generic n = 5, all 57216 paths finite as b -> 0 (exponent 0 for every path, 0 failures). Raw block types at eps = 0.02 with a 0.05 threshold: (5) 31325, (4,1) 13997, (3,1,1) 9803 + (3,2) 171, singleton-like 1668 + 240 + 12 = 1920 exactly (= 2^4 5!). The non-singleton classes are blurred by O(eps) entries crossing the threshold; rerunning with linear extrapolation to eps = 0.

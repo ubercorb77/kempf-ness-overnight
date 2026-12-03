@@ -53,5 +53,5 @@ function blocktype(Em)
     Tuple(sort(sizes, rev = true))
 end
 bt = Dict{Any, Int}()
-for k in findall(round.(Int, g) .== 0); key = blocktype(reshape(snap[0.02][k], n, n)); bt[key] = get(bt, key, 0) + 1; end
+for k in findall(round.(Int, g) .== 0); key = blocktype(reshape(3 .* snap[0.02][k] .- 2 .* snap[0.03][k], n, n)); bt[key] = get(bt, key, 0) + 1; end
 println("block types of finite limits: ", sort(collect(bt), by = x -> -x[2]))
