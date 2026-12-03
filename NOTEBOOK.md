@@ -100,6 +100,7 @@ At every cycle and right after any result, answer two separate questions: (1) wh
 | 2026-12-03 04:28 | OP1: push harder after G17 success: run msolve at n = 4 (degree and Galois group) to see whether non-solvability persists and how the degree grows (2: 4, 3: 24, 4: ?). | Result G17: no radical formula at n = 3 (Galois group S_24). User approved software installs (msolve installed). | This IS the most ambitious executable OP1 step: extend the impossibility to n = 4 and find the degree sequence. |
 | 2026-12-03 04:30 | Continue OP1 (G27, 30 more primes at n = 4 running). SCALE: G23 done; G25 banded still running. | Results: G23 confirmed (flat), G27 degree 224 (numeric guess falsified, Galois question pending). | OP1: settle S_224 at n = 4 (running) and look for a formula for the degree sequence 4, 24, 224. Chosen. |
 | 2026-12-03 04:34 | OP1 continues: msolve at n = 5 (one prime, background, cap ~2 h) for the next degree. Banded study (G25) still running. | Result G27: S_224 at n = 4, degree formula guess falsified. | OP1: n = 5 degree + Galois group (running); if too slow, stop at n = 4 and record. Chosen. |
+| 2026-12-03 04:38 | No change: waiting on msolve n = 5 (OP1) and banded n = 800/1600 (SCALE). | No new completed result; partial banded data logged. | OP1: n = 5 degree/Galois (running). |
 
 ## Notes
 
@@ -130,3 +131,5 @@ At every cycle and right after any result, answer two separate questions: (1) wh
 **04:16** User approved downloading genuinely useful software (04:16, size limit well under 20 GB). Installed msolve 0.11.0 via Homebrew (1.3 MB + libomp 1.8 MB) for exact elimination in G17.
 
 **04:30** G27 partial (04:31): msolve at n = 4 gives eliminant degree 224 at 4 primes (NOT 192, so the n!*2^(n-1) guess is FALSIFIED; sequence 4, 24, 224). Patterns so far leave a rational factor of degree 5 or 8 possible; 30 more primes running to decide irreducibility and look for a prime cycle 113 <= p <= 221 (=> S_224 via Jordan).
+
+**04:38** G25 partial (04:38): banded iterations to 1e-2, 4 seeds each: n=100: 1100/2950/3325/6000 (median ~3100); n=200: 5450/14400/22225/27350 (~18300); n=400: 3675/7325/13325/13525 (~10300). Non-monotone in n, large seed spread; n = 800, 1600 running. n = 5 msolve still running.
