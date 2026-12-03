@@ -33,7 +33,7 @@ Rules: see CHARTER.md. New entries are added at the bottom; earlier entries are 
 | 2026-12-03 06:41 | 2026-12-03 06:43 | moonshot | OP1 | G35/G39 outcomes recorded |
 | 2026-12-03 06:43 | 2026-12-03 06:56 | moonshot | OP1 | G40 generic n=5 stratification (first pass), extrapolated rerun |
 | 2026-12-03 06:56 | 2026-12-03 07:09 | moonshot | OP1 | G40 extrapolated stratification; RESULTS update |
-| 2026-12-03 07:39 | 2026-12-03 07:44 | check | OP1 | G42: verified the n = 4 escape pairing claim stated in RESULTS |
+| 2026-12-03 07:39 | 2026-12-03 07:40 | check | OP1 | G42: verified the n = 4 escape pairing claim stated in RESULTS |
 
 Categories: `moonshot` (targets 1–2), `main` (targets 3–4), `check` (re-checking existing claims), `infra` (setup, tooling).
 
