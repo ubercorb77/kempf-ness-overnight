@@ -17,12 +17,12 @@ lines = [to_int_line(p.as_expr()) for p in polys]
 def run(char, extra=()):
     fn = f"/tmp/msolve_in_{n}_{seed}.ms" if False else f"results/msolve_n{n}.ms"
     open(fn, "w").write(",".join(str(g) for g in gens) + "\n" + str(char) + "\n" + ",\n".join(lines) + "\n")
-    out = subprocess.run(["msolve", "-f", fn, "-o", fn + f".out{char}", *extra], capture_output=True, text=True, timeout=3600)
+    out = subprocess.run(["msolve", "-t", "8", "-f", fn, "-o", fn + f".out{char}", *extra], capture_output=True, text=True, timeout=36000)
     return open(fn + f".out{char}").read()
 import itertools
 primes = list(itertools.islice((p for p in sp.primerange(1 << 20, 1 << 30) if p % 4 == 1), nprimes))
 pats = collections.Counter(); degs = set()
-for p in primes:
+for p in primes[:int(__import__('os').environ.get('NPRIMES', '30'))]:
     txt = run(p)
     # parametrization: [dim, [char, nvars, deg, vars, linear form, [ [elim poly coeffs], ... ]]]
     nums = re.findall(r"\[([0-9, \-]+)\]", txt.replace("\n", ""))
