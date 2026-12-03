@@ -2,7 +2,7 @@
 using HomotopyContinuation, LinearAlgebra, Random, Printf
 n = parse(Int, ARGS[1])
 include_string(Main, replace(read("scripts/op1_hc_generic.jl", String), r"t0 = time\(\).*"s => ""))
-mres = monodromy_solve(F, vec(E0), p0; target_solutions_count = Dict(3=>40, 4=>960)[n], max_loops_no_progress = 5, threading = true, show_progress = false)
+mres = monodromy_solve(F, vec(E0), p0; target_solutions_count = Dict(3=>40, 4=>960, 5=>57216)[n], max_loops_no_progress = 5, threading = true, show_progress = false)
 p1 = parameters(mres); du = I(n); dv = I(n)
 scaled(ε) = (q = copy(p1); q[n*n+1:end] .*= ε; q)
 cur, prev = solutions(mres), p1; snap = Dict{Float64, Vector{Vector{ComplexF64}}}()
@@ -37,3 +37,21 @@ for k in findall(round.(Int, g) .== 0)
 end
 println("distinct finite-limit patterns: ", length(pats))
 for (p, c) in sort(collect(pats), by = x -> -x[2])[1:min(15, end)]; println("  ", p, " : ", c); end
+# block type of each finite limit: connected components of the bipartite support graph (rows <-> columns)
+function blocktype(Em)
+    S = abs.(Em) .> 0.05; seen = falses(n); sizes = Int[]
+    for r0 in 1:n
+        seen[r0] && continue
+        rows = Set([r0]); cols = Set{Int}(); changed = true
+        while changed
+            changed = false
+            for r in collect(rows), c in 1:n; if S[r, c] && !(c in cols); push!(cols, c); changed = true; end; end
+            for c in collect(cols), r in 1:n; if S[r, c] && !(r in rows); push!(rows, r); changed = true; end; end
+        end
+        for r in rows; seen[r] = true; end; push!(sizes, length(rows))
+    end
+    Tuple(sort(sizes, rev = true))
+end
+bt = Dict{Any, Int}()
+for k in findall(round.(Int, g) .== 0); key = blocktype(reshape(snap[0.02][k], n, n)); bt[key] = get(bt, key, 0) + 1; end
+println("block types of finite limits: ", sort(collect(bt), by = x -> -x[2]))
