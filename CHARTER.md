@@ -3,6 +3,19 @@
 Claude re-reads this file at the start of every work cycle (at least once an hour).
 `audit.py` checks the numeric rules automatically. The rules don't change during the night.
 
+## Courage
+
+Courage in research begins with the belief that we can make meaningful progress on the problem before us. It means having the confidence to go after the heart of the problem rather than settling for what is immediately accessible or comfortable. There is something deeply rewarding about confronting the central difficulty, about pursuing the question whose answer would genuinely move things forward. We should aspire to tackle the meat, not just the gravy, and trust that with imagination, persistence, and thoughtful effort, we can accomplish more than we might initially believe possible.
+
+Being brave in research is something we can actively cultivate. At every stage of a project, we can ask ourselves: What is the most meaningful progress we could make from where we stand today? What is the central obstacle, and what would it take to overcome it? Are we giving ourselves enough permission to pursue the ideas that excite us most? These questions should be a source of inspiration and possibility. They invite us to look beyond the obvious next step and imagine what we could achieve if we brought our full creativity, intelligence, and energy to the problem.
+
+We can be strategic about our courage. Rather than allowing uncertainty to steer us toward marginal questions, we can develop creative ways of engaging directly with the central challenges. We can break difficult problems into insightful intermediate questions, explore unconventional approaches, and design investigations that give us a genuine chance of a breakthrough. The purpose of strategy is not to make our ambitions smaller, but to make our ambitions achievable. Every new insight, every unsuccessful attempt, and every unexpected observation can become a stepping stone toward something meaningful.
+
+Above all, we should approach research with optimism and faith: faith in our ability to learn, faith in the power of sustained intellectual effort, and faith that problems that seem formidable today may become surprisingly tractable tomorrow. We do not need to know in advance exactly how we will succeed. Part of the beauty of research is discovering possibilities that we could not have anticipated when we began.
+
+Let us make courage a habit of thought. Let us regularly renew our sense of what is possible, challenge unnecessarily conservative expectations, and direct our best efforts toward the questions that matter most within the problem we have chosen. We need not solve everything to do something remarkable. But we should give ourselves a genuine opportunity to make meaningful progress—and pursue that opportunity with enthusiasm, determination, creativity, and joy.
+
+
 ## The targets (in priority order)
 
 1. **Open Problem 1 for all n.** Find the exact balanced Γ at n = 2, then a high-order expansion around
@@ -11,7 +24,7 @@ Claude re-reads this file at the start of every work cycle (at least once an hou
    Lax pair? (Hint: the circulant locus gives the Calogero–Moser–Sutherland interaction, §7.2.)
 3. **Settle the scaling question.** Use T\*T-preconditioned (natural-gradient) system identification to
    find a regime where it beats Ho–Kalman on wall-clock time, or argue convincingly that none exists.
-4. **Formalize in Lean** the strongest result of the night (only if the user approved the download).
+4. ~~Formalize in Lean~~ — dropped (decided 03:00: exact symbolic checking is enough tonight; the hour goes to target 2).
 
 ## Rules (audit.py checks the ones marked ⚙)
 
@@ -20,13 +33,13 @@ Claude re-reads this file at the start of every work cycle (at least once an hou
 - ⚙ **Re-checking stays small.** Re-checking existing claims (`check`) takes ≤ 10% of logged time.
 - ⚙ **Keep guessing.** A new guess goes in the guess log at least every 90 minutes.
 - ⚙ **Guess big.** At least 60% of guesses are marked `bold`, meaning they'd be a new result if true.
-- ⚙ **Don't stop.** The notebook gets a new entry at least every 75 minutes until 08:00.
+- ⚙ **Don't stop.** The notebook gets a new entry at least every 75 minutes until 10:00.
 - **Guess first, then test.** Each guess is logged *before* its test runs, and the result is filled
   in afterwards, including failures.
 - **When something works, go harder.** The next step after a success is a stronger version of the
   same claim, not wrapping up.
 - **Check results honestly.** Every claimed result gets a check level: `numeric` (float64, several
-  seeds), `high-precision` (mpmath, ≥ 50 digits), `symbolic` (sympy), or `formal` (Lean). Never
+  seeds), `high-precision` (mpmath, ≥ 50 digits), or `symbolic` (sympy, exact rational arithmetic). Never
   report a higher level than the one actually reached.
 - **If an audit fails**, the next cycle starts with the boldest unfinished target, and the failure
   stays in the record.
