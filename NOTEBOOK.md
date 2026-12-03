@@ -22,6 +22,7 @@ Rules: see CHARTER.md. New entries are added at the bottom; earlier entries are 
 | 2026-12-03 04:07 | 2026-12-03 04:10 | main | SCALE | banded adjoint-gradient study: implementation, gradient check, launch (8 cores, background) |
 | 2026-12-03 04:10 | 2026-12-03 04:12 | moonshot | OP1 | G26 boundary, RESULTS summary, G17 attempt 5 (tracker fix), Thm 2''' check n=3,4 |
 | 2026-12-03 04:14 | 2026-12-03 04:28 | moonshot | OP1 | RESUME.md; msolve install; G17 settled (S_24) |
+| 2026-12-03 04:28 | 2026-12-03 04:31 | moonshot | OP1 | G27 n=4 msolve, irreducibility analysis; G23 record |
 
 Categories: `moonshot` (targets 1–2), `main` (targets 3–4), `check` (re-checking existing claims), `infra` (setup, tooling).
 
