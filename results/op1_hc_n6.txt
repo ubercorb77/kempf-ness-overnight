@@ -1,0 +1,8 @@
+start residual: 2.1903999088611252e-14
+n=6: monodromy found 73382 solutions in 6422.7 s; MonodromyResult
+===============
+• return_code → :heuristic_stop
+• 73382 solutions
+• 563175 tracked loops
+• random_seed → 0x9e9640cb
+julia --project=jl -t 8 scripts/op1_hc.jl 6 0 nodegen 3  47549.91s user 82.72s system 740% cpu 1:47:08.29 total
