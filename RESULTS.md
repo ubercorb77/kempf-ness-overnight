@@ -8,6 +8,25 @@ The balanced point is the unique minimizer of K = ‖A‖² + ‖B‖² + ‖C�
 Check levels: **proof**, **symbolic** (exact computer algebra), **numeric** (float64; tolerances stated).
 Scripts are in `scripts/`; the timestamped record is `NOTEBOOK.md`, `AUDIT.log` and the git history.
 
+## Summary (what changed tonight)
+
+The notes list five open problems (§10). Tonight's status, for SISO systems (and reciprocal MIMO where stated):
+
+| § 10 problem | before | after tonight |
+|---|---|---|
+| #1 closed form for Γ off the diagonal | open; n = 2 named as the smallest target | **n = 2 solved in closed form** (Thm 1). **For all n**: Γ\* = diag(√R̄)·exp(iA)·diag(√R) with A real antisymmetric (Thm 2), balance ⇔ a rank-two commutator [X, Y] = vuᵀ − uvᵀ (Thm 2′), and **explicit Calogero–Moser coordinates** on the balanced locus (Thm 2″). The quotient metric is explicit in these terms (Thm 2‴), and fully explicit at n = 2. What remains is the inverse spectral map (λ, R) → (x, y, u, v); whether it is expressible in radicals at n = 3 is unresolved (≥ 64 complex critical points). |
+| #2 entropy at a general point | open | T\*T splits along o(n) ⊕ i·sym(n) (Thm 3); the i·sym half is **exactly 2ⁿ·∏\|R\|·\|V(λ)\|²** (Thm 4, proved); the n = 2 entropy is exact (Thm 5). The rest is explicit in CM coordinates; in pole coordinates it reduces to #1's inverse map. |
+| #3 pluriharmonicity away from Δ | open; leading order only | **resolved**: det_ℂ(T\*T)·det h = \|V(λ)\|⁴ exactly (Thm 6), so Ric(g) = 2i∂∂̄S off the discriminant. |
+| #4 MIMO version of Thm 6.2 | open | not worked on (lowest importance rank). The symmetry results extend exactly to reciprocal MIMO and **provably not** beyond (G26). |
+| #5 geodesics and d_g | open | not worked on directly; the metric it needs is now explicit (Thm 2‴). |
+
+Other outcomes:
+- **Integrability:** no hidden polynomial conservation law of the learning flow up to degree 4 (negative). But Thm 2′ identifies the
+  balanced locus as a Kazhdan–Kostant–Sternberg (Calogero–Moser-type) reduction, which is a sharper version of the §7.2 hint.
+- **Scaling (A.4):** in the complex-symmetric parametrization the backward pass is free, but training is 1.6–2.4× slower overall (G18).
+  Fitting in CM coordinates fails at chart walls (G22). Plain gradient descent *is* already the natural gradient for the quotient metric,
+  so A.4's untried item (b) is moot. The controlled iterations-vs-n study is below.
+
 ---
 
 ## Result 1. Exact balanced point at n = 2 (Open Problem 1, "smallest analytic target")
