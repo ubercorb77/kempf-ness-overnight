@@ -68,6 +68,26 @@ def audit(notebook: pathlib.Path, now: dt.datetime) -> tuple[bool, list[str]]:
             problems.append(f"unreadable guess-log row: {r}")
     stamps += [g[0] for g in guesses]
 
+    # portfolio: | item | status | reason | pick back up when |
+    portfolio = parse_table(text, "item")
+    statuses = {}
+    for r in portfolio:
+        item, status = r[0], (r[1].lower() if len(r) > 1 else "")
+        statuses[status] = statuses.get(status, 0) + 1
+        if status not in {"active", "parked", "dropped", "done"}:
+            problems.append(f"portfolio item without a valid status: {item[:50]!r} ({status!r})")
+    if not portfolio:
+        problems.append("portfolio table missing or empty")
+
+    # decision log: | time | decision | reason |
+    reviews = []
+    for r in parse_table(text, "time"):
+        try:
+            reviews.append(t(r[0]))
+        except (ValueError, IndexError):
+            problems.append(f"unreadable decision-log row: {r[:1]}")
+    stamps += reviews
+
     share = lambda c: minutes[c] / total if total else 0.0
     lines.append(f"logged {total/60:.2f} h | moonshot {share('moonshot'):.0%} | main {share('main'):.0%} "
                  f"| check {share('check'):.0%} | infra {share('infra'):.0%}")
@@ -81,6 +101,16 @@ def audit(notebook: pathlib.Path, now: dt.datetime) -> tuple[bool, list[str]]:
     lines.append(f"guesses {len(guesses)} | bold {bold} | resolved {sum(bool(g[2]) for g in guesses)}")
     if guesses and bold / len(guesses) < 0.60:
         problems.append(f"bold guesses {bold}/{len(guesses)} < 60%")
+
+    lines.append("portfolio " + ", ".join(f"{k} {v}" for k, v in sorted(statuses.items()))
+                 + f" | reviews {len(reviews)}")
+    if reviews:
+        gap_review = (now - max(reviews)).total_seconds() / 60
+        lines.append(f"minutes since last portfolio review {gap_review:.0f}")
+        if gap_review > 90:
+            problems.append(f"no portfolio review for {gap_review:.0f} min (> 90)")
+    else:
+        problems.append("decision log has no reviews")
 
     if stamps:
         start = min(stamps)

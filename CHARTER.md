@@ -20,8 +20,9 @@ Let us make courage a habit of thought. Let us regularly renew our sense of what
 
 1. **Open Problem 1 for all n.** Find the exact balanced Γ at n = 2, then a high-order expansion around
    the normal case, then a pattern, then a conjecture for general n, then a proof attempt.
-2. **Integrability.** Do the learning and balancing flows on Σ have hidden conserved quantities or a
-   Lax pair? (Hint: the circulant locus gives the Calogero–Moser–Sutherland interaction, §7.2.)
+2. **§10 Open Problem 2: entropy at a general point.** det of T\*T restricted to u(n) off the normal
+   stratum, using the complex-symmetric balanced realization (G9–G11). (Replaced integrability at 03:28,
+   which is now parked; see the portfolio.)
 3. **Settle the scaling question.** Use T\*T-preconditioned (natural-gradient) system identification to
    find a regime where it beats Ho–Kalman on wall-clock time, or argue convincingly that none exists.
 4. ~~Formalize in Lean~~ — dropped (decided 03:00: exact symbolic checking is enough tonight; the hour goes to target 2).
@@ -43,6 +44,18 @@ Let us make courage a habit of thought. Let us regularly renew our sense of what
   report a higher level than the one actually reached.
 - **If an audit fails**, the next cycle starts with the boldest unfinished target, and the failure
   stays in the record.
+
+## Portfolio and decisions
+
+- The full list of candidate problems, with status (`active` / `parked` / `dropped` / `done`), reason and
+  pick-up condition, is the **Portfolio** table in `NOTEBOOK.md`.
+- ⚙ **Review the portfolio** at every cycle and right after any result lands: ask "what's the most
+  meaningful problem I can make real progress on right now?" and add a timestamped entry to the
+  **Decision log** in `NOTEBOOK.md`, even when the decision is "no change". A review is due at least
+  every 90 minutes.
+- ⚙ **Every portfolio item has a status.**
+- **No silent switches.** Nothing is dropped or parked without a decision-log entry, and every switch
+  needs a reason: a result, a falsified guess, or at least about 30 minutes of honest effort.
 
 ## Record keeping
 

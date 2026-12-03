@@ -1,0 +1,2 @@
+gradient check: rel err 9.0e-11
+deg <= 4: 4844 monomials, 6347 samples -> null space dim 14 (polys in mu: 14); smallest nonzero sv/max = 5.8e-03, largest null sv/max = 1.6e-16
