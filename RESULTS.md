@@ -176,6 +176,18 @@ so x has 2ⁿ⁻¹ = 8 sign choices, likewise y, and the 32 = 8·8/2 escapes are
 at n = 5 is where x or y also kills the fourth moment (the unique Vandermonde point). *Status:* numerical; a proof would
 compute the critical points of the boundary ('initial') system on each stratum of the wonderful compactification of SO(n).
 
+**Contrast: generic weights keep everything finite (G38).** For the generic weighted problem Σ aᵢⱼEᵢⱼ² + tr(bᵀE) the same
+degeneration b → 0 loses nothing (every path has exponent 0 at n = 3 and 4). The limits are block-structured: rows and
+columns split into matched blocks, each block a 'full' critical point (no zero entries) on O(k). Blocks of size 2 never
+occur: on O(2), Σ aᵢⱼEᵢⱼ² depends only on c², so its critical points have cs = 0. With C_k the number of full critical points
+on O(k):
+
+  2·g_n = Σ over set partitions {B₁,…,B_r} of the rows of (n! / ∏|B_i|!)·∏ C_{|B_i|},  C₁ = 2, C₂ = 0, C₃ = 32, C₄ = 512,
+
+which gives g₃ = (48 + 32)/2 = 40 and g₄ = (384 + 1024 + 512)/2 = 960, exactly the msolve counts. In the Brockett (rank-one) case full
+blocks cannot exist at b = 0 (only signed permutations are critical), and those critical points go to infinity instead:
+that is where the gap between 4, 40, 960 and 4, 24, 224 comes from. *(Numerical homotopy, n = 3, 4; the C₂ = 0 step is proved.)*
+
 ## Result 3. The entropy (Open Problem 2)
 
 **Theorem 3 (splitting).** At every complex-symmetric realization (balanced or not), T\*T restricted to u(n) is
