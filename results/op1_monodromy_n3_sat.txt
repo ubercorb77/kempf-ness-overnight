@@ -1,0 +1,30 @@
+n=3: 29 solutions at the base point (407s)
+  loop 0: discovered a NEW solution (now 30)
+  loop 0: discovered a NEW solution (now 31)
+  loop 0: discovered a NEW solution (now 32)
+  loop 0: incomplete or non-bijective (7 failed tracks), skipped
+  loop 1: discovered a NEW solution (now 33)
+  loop 1: discovered a NEW solution (now 34)
+  loop 1: incomplete or non-bijective (8 failed tracks), skipped
+  loop 2: discovered a NEW solution (now 35)
+  loop 2: discovered a NEW solution (now 36)
+  loop 2: discovered a NEW solution (now 37)
+  loop 2: incomplete or non-bijective (7 failed tracks), skipped
+  loop 3: discovered a NEW solution (now 38)
+  loop 3: discovered a NEW solution (now 39)
+  loop 3: incomplete or non-bijective (9 failed tracks), skipped
+  loop 4: discovered a NEW solution (now 40)
+  loop 4: incomplete or non-bijective (8 failed tracks), skipped
+  loop 5: discovered a NEW solution (now 41)
+  loop 5: discovered a NEW solution (now 42)
+  loop 5: discovered a NEW solution (now 43)
+  loop 5: incomplete or non-bijective (7 failed tracks), skipped
+  loop 6: discovered a NEW solution (now 44)
+  loop 6: incomplete or non-bijective (7 failed tracks), skipped
+  loop 7: incomplete or non-bijective (7 failed tracks), skipped
+  loop 8: incomplete or non-bijective (8 failed tracks), skipped
+  loop 9: incomplete or non-bijective (8 failed tracks), skipped
+  loop 10: incomplete or non-bijective (7 failed tracks), skipped
+  loop 11: incomplete or non-bijective (8 failed tracks), skipped
+  loop 12: incomplete or non-bijective (11 failed tracks), skipped
+  loop 13: incomplete or non-bijective (7 failed tracks), skipped

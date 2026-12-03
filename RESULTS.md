@@ -14,7 +14,7 @@ The notes list five open problems (§10). Tonight's status, for SISO systems (an
 
 | § 10 problem | before | after tonight |
 |---|---|---|
-| #1 closed form for Γ off the diagonal | open; n = 2 named as the smallest target | **n = 2 solved in closed form** (Thm 1). **For all n**: Γ\* = diag(√R̄)·exp(iA)·diag(√R) with A real antisymmetric (Thm 2), balance ⇔ a rank-two commutator [X, Y] = vuᵀ − uvᵀ (Thm 2′), and **explicit Calogero–Moser coordinates** on the balanced locus (Thm 2″). The quotient metric is explicit in these terms (Thm 2‴), and fully explicit at n = 2. What remains is the inverse spectral map (λ, R) → (x, y, u, v); whether it is expressible in radicals at n = 3 is unresolved (≥ 64 complex critical points). |
+| #1 closed form for Γ off the diagonal | open; n = 2 named as the smallest target | **n = 2 solved in closed form** (Thm 1). **For all n**: Γ\* = diag(√R̄)·exp(iA)·diag(√R) with A real antisymmetric (Thm 2), balance ⇔ a rank-two commutator [X, Y] = vuᵀ − uvᵀ (Thm 2′), and **explicit Calogero–Moser coordinates** on the balanced locus (Thm 2″). The quotient metric is explicit in these terms (Thm 2‴), and fully explicit at n = 2. What remains is the inverse spectral map (λ, R) → (x, y, u, v), and **it has no formula in radicals at n = 3**: degree 24, Galois group S₂₄ (Thm 2⁗). So 'closed form' beyond n = 2 must mean 'root of one explicit polynomial', not radicals. |
 | #2 entropy at a general point | open | T\*T splits along o(n) ⊕ i·sym(n) (Thm 3); the i·sym half is **exactly 2ⁿ·∏\|R\|·\|V(λ)\|²** (Thm 4, proved); the n = 2 entropy is exact (Thm 5). The rest is explicit in CM coordinates; in pole coordinates it reduces to #1's inverse map. |
 | #3 pluriharmonicity away from Δ | open; leading order only | **resolved**: det_ℂ(T\*T)·det h = \|V(λ)\|⁴ exactly (Thm 6), so Ric(g) = 2i∂∂̄S off the discriminant. |
 | #4 MIMO version of Thm 6.2 | open | not worked on (lowest importance rank). The symmetry results extend exactly to reciprocal MIMO and **provably not** beyond (G26). |
@@ -121,6 +121,17 @@ lift Gram matrix minus a **rank-one** correction, all elementary in τ, λ, √R
 (non-normal) point, the stated purpose of Open Problem 1. (*proof* of the structure; *numeric* n = 3, 4: o(n,ℂ)-only projection equals the full one to 3e-16; n = 2: 7.6e-15 against the
 directly computed quotient metric.)
 
+**Theorem 2⁗ (no formula in radicals at n = 3).** At n = 3 the critical points of the reduced energy 𝒦 (Cayley
+coordinates, saturated by det(I − X) ≠ 0) are the 24 roots of an irreducible eliminant over ℚ(data), whose Galois group
+is the full symmetric group S₂₄. So the balanced point is algebraic of degree 24 but **not expressible in radicals**.
+At n = 2 the same computation gives degree 4 and S₄, matching Theorem 1's quartic.
+*Method:* msolve (exact Gröbner bases / rational parametrization over 𝔽_p) for 30 primes and two data sets; the
+eliminant's degree is 24 at every prime. Its factorization patterns are Frobenius cycle types: a pattern (24) gives
+irreducibility and an odd permutation; (13, 7, 2, 1, 1) (seed 1) and (17, 4, 1, 1, 1) (seed 2) give a 13- or 17-cycle
+after powering; p > 12 forces primitivity, and Jordan's theorem (p ≤ 21) gives A₂₄ ⊆ G, so G = S₂₄.
+(*exact modular computation + standard Galois theory*; assumes good reduction at the primes used, and the degree never dropped.)
+Earlier numerical counts (19 by Newton, 62–64 by unreliable path tracking) were wrong; the exact count is 24.
+
 ## Result 3. The entropy (Open Problem 2)
 
 **Theorem 3 (splitting).** At every complex-symmetric realization (balanced or not), T\*T restricted to u(n) is
@@ -193,8 +204,4 @@ det h = |V(λ)|² / (2ⁿ ∏|R_μ| · det(T\*T | o(n))). At n = 2: det h = |Δ|
 
 ## In progress at the time of writing
 
-- **G17 (Open Problem 1, n = 3): inconclusive.** Is the balanced point expressible in radicals at n = 3? The generic
-  critical system has **at least 64** complex solutions (n = 2: exactly 4, Galois group S₄, validated two ways). Four
-  approaches with numpy/sympy failed to get the Galois group: Gröbner mod p (too slow), affine and projective monodromy
-  (30–40 of 50–60 paths fail per loop), and a saturation variable (badly scaled). A real homotopy-continuation package
-  (HomotopyContinuation.jl, Bertini or msolve) should settle it; installing one needs your OK.
+
