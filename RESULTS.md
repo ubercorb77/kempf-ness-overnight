@@ -18,7 +18,7 @@ Scripts are in `scripts/`; the timestamped record is `NOTEBOOK.md`, `AUDIT.log` 
    of a **Brockett function plus a linear term** on SO(n, ℂ) (Thm 2⁵). Degenerating the linear term gives
    **d_n = 2ⁿ⁻¹·n! + e_n**, where e_n counts critical points born at infinity. These escapes must kill three weighted moments
    (Lemma 7) and grow at least like ε^(−(n−1)/(n−3)) (Thm 8), so **e₂ = e₃ = 0 and d₂ = 4, d₃ = 24 are proved**. Counts:
-   4, 24, 224 (= 192 + 32), 3,200 (= 1,920 + 1,024 + 256), and **d₆ ≥ 73,382** (numerical; completeness check running at 10:00).
+   4, 24, 224 (= 192 + 32), 3,200 (= 1,920 + 1,024 + 256), and **d₆ ≥ 73,382** (numerical; an independent rerun with a trace test was still running at 10:00, output in `results/op1_hc_n6b.txt`).
 2. **Open Problem 2 (entropy):** T\*T splits along o(n) ⊕ i·sym(n) and the i·sym half is exactly 2ⁿ·∏|R|·|V(λ)|² (Thms 3, 4);
    exact at n = 2 (Thm 5). The remaining o(n) factor is the Hessian of the same reduced problem, so it inherits #1's structure.
 3. **Open Problem 3 resolved:** det_ℂ(T\*T)·det h = |V(λ)|⁴ exactly (Thm 6), so Ric(g) = 2i∂∂̄S off the discriminant.
