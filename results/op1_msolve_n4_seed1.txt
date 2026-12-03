@@ -1,0 +1,7 @@
+n=4 seed=1 lam=[-5 + 9*I, -7 - I, -6 + 6*I, 5 + 6*I] psi=[3 - 3*I, -6 + 6*I, -9 + 3*I, 4 - 9*I]; deg N = 8, eq degrees [10, 10, 10, 10, 10, 10]
+p=1048589: eliminant degree 224, factor degrees (203, 8, 8, 5)
+p=1048601: eliminant degree 224, factor degrees (76, 62, 53, 19, 5, 4, 4, 1)
+p=1048609: eliminant degree 224, factor degrees (145, 58, 7, 6, 5, 1, 1, 1)
+p=1048613: eliminant degree 224, factor degrees (128, 52, 36, 3, 1, 1, 1, 1, 1)
+degrees seen: {224}
+patterns: {(203, 8, 8, 5): 1, (76, 62, 53, 19, 5, 4, 4, 1): 1, (145, 58, 7, 6, 5, 1, 1, 1): 1, (128, 52, 36, 3, 1, 1, 1, 1, 1): 1}

@@ -22,7 +22,7 @@ def run(char, extra=()):
 import itertools
 primes = list(itertools.islice((p for p in sp.primerange(1 << 20, 1 << 30) if p % 4 == 1), nprimes))
 pats = collections.Counter(); degs = set()
-for p in primes[:int(__import__('os').environ.get('NPRIMES', '30'))]:
+for p in primes[int(__import__("os").environ.get("SKIP", "0")):int(__import__("os").environ.get("NPRIMES", "30"))]:
     txt = run(p)
     # parametrization: [dim, [char, nvars, deg, vars, linear form, [ [elim poly coeffs], ... ]]]
     nums = re.findall(r"\[([0-9, \-]+)\]", txt.replace("\n", ""))

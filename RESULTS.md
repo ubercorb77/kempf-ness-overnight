@@ -186,6 +186,13 @@ twice the entropy**. Theorem 4.3's Gram factor is exactly |V|⁴, not just to le
 The volume form of the quotient metric is explicit up to OP1's reduced Hessian:
 det h = |V(λ)|² / (2ⁿ ∏|R_μ| · det(T\*T | o(n))). At n = 2: det h = |Δ|² / (4|R₁||R₂| Ω(τ)), fully explicit.
 
+## Result 5. Scaling: iterations vs n (A.4's open item (a))
+
+Dense random stable SISO systems, plain gradient descent with backtracking, recovery 1e-2 against noiseless Markov parameters,
+8 seeds per size: median iterations 712, 925, 1088, 1062, 1050 for n = 8, 16, 32, 64, 128 (all 40 runs converged;
+log-log slope 0.13, flat beyond n = 32). The spread between seeds is very large (125 to 6000 iterations at a single n), so
+single-seed measurements like A.4's n = 1800 point are not reliable evidence of a trend. (The banded study is in progress.)
+
 ## Negative results (honest outcomes)
 
 - **Symmetric parametrization for training (G18).** Exact and invariant under gradient descent, but 1.8–2.6× more
