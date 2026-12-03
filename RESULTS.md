@@ -23,7 +23,7 @@ The notes list five open problems (§10). Tonight's status, for SISO systems (an
 Other outcomes:
 - **Integrability:** no hidden polynomial conservation law of the learning flow up to degree 4 (negative). But Thm 2′ identifies the
   balanced locus as a Kazhdan–Kostant–Sternberg (Calogero–Moser-type) reduction, which is a sharper version of the §7.2 hint.
-- **Scaling (A.4):** in the complex-symmetric parametrization the backward pass is free, but training is 1.6–2.4× slower overall (G18).
+- **Scaling (A.4):** dense systems: iterations flat in n (n ≤ 128); banded systems: iterations grow with n (n = 800, 1,600 fail to reach 1e-2 within 30k iterations). In the complex-symmetric parametrization the backward pass is free, but training is 1.6–2.4× slower overall (G18).
   Fitting in CM coordinates fails at chart walls (G22). Plain gradient descent *is* already the natural gradient for the quotient metric,
   so A.4's untried item (b) is moot. The controlled iterations-vs-n study is below.
 
@@ -191,7 +191,16 @@ det h = |V(λ)|² / (2ⁿ ∏|R_μ| · det(T\*T | o(n))). At n = 2: det h = |Δ|
 Dense random stable SISO systems, plain gradient descent with backtracking, recovery 1e-2 against noiseless Markov parameters,
 8 seeds per size: median iterations 712, 925, 1088, 1062, 1050 for n = 8, 16, 32, 64, 128 (all 40 runs converged;
 log-log slope 0.13, flat beyond n = 32). The spread between seeds is very large (125 to 6000 iterations at a single n), so
-single-seed measurements like A.4's n = 1800 point are not reliable evidence of a trend. (The banded study is in progress.)
+single-seed measurements are not reliable evidence of a trend.
+
+**Banded systems behave differently (G25, falsified guess).** Tridiagonal non-normal (Hatano–Nelson-type) truth with
+transient growth bounded by e³, adjoint (costate) gradient restricted to the band, plain gradient descent, a cap of 30,000 iterations:
+1e-2 is reached at n = 100 (4/4, 1,100–6,000 iterations), 200 (4/4, 5,450–27,350), 400 (4/4, 3,675–13,525), but **not at
+n = 800 (0/4, stuck at 0.013–0.020) or n = 1,600 (0/2, 0.016–0.017)**. Iterations to fixed accuracy grow with n, roughly 10× from
+100 to 800, so A.4's n = 1,800 reversal looks like a real trend for structured systems rather than a single-seed fluke. A
+wall-clock crossover with Ho–Kalman would need a better optimizer than plain gradient descent (a loss-aware preconditioner,
+since the T\*T 'natural gradient' is already what plain GD does; see the scaling note in NOTEBOOK.md). Caveat: the truth,
+initialization and noise differ from A.4's unpublished setup.
 
 ## Negative results (honest outcomes)
 
