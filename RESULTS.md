@@ -8,6 +8,32 @@ The balanced point is the unique minimizer of K = ‖A‖² + ‖B‖² + ‖C�
 Check levels: **proof**, **symbolic** (exact computer algebra), **numeric** (float64; tolerances stated).
 Scripts are in `scripts/`; the timestamped record is `NOTEBOOK.md`, `AUDIT.log` and the git history.
 
+## Morning summary (read this first)
+
+**The three strongest results of the night** (all for SISO systems; proofs unless marked):
+
+1. **Open Problem 1 reduced to one explicit algebraic problem, and that problem is now understood.** The balanced point has
+   explicit complex-symmetric / Calogero–Moser form for every n (Thms 2–2‴), a closed form at n = 2 (Thm 1), and **no radical
+   formula** at n = 3, 4 (Galois groups S₂₄, S₂₂₄; exact modular computation). Its algebraic degree counts the critical points
+   of a **Brockett function plus a linear term** on SO(n, ℂ) (Thm 2⁵). Degenerating the linear term gives
+   **d_n = 2ⁿ⁻¹·n! + e_n**, where e_n counts critical points born at infinity. These escapes must kill three weighted moments
+   (Lemma 7) and grow at least like ε^(−(n−1)/(n−3)) (Thm 8), so **e₂ = e₃ = 0 and d₂ = 4, d₃ = 24 are proved**. Counts:
+   4, 24, 224 (= 192 + 32), 3,200 (= 1,920 + 1,024 + 256), and **d₆ ≥ 73,382** (numerical; completeness check running at 10:00).
+2. **Open Problem 2 (entropy):** T\*T splits along o(n) ⊕ i·sym(n) and the i·sym half is exactly 2ⁿ·∏|R|·|V(λ)|² (Thms 3, 4);
+   exact at n = 2 (Thm 5). The remaining o(n) factor is the Hessian of the same reduced problem, so it inherits #1's structure.
+3. **Open Problem 3 resolved:** det_ℂ(T\*T)·det h = |V(λ)|⁴ exactly (Thm 6), so Ric(g) = 2i∂∂̄S off the discriminant.
+
+**Scaling (A.4):** iteration growth with n is real for plain gradient descent on banded systems but vanishes with matrix-free
+Gauss–Newton (flat ~200 gradient-equivalents to n = 1,600). Ho–Kalman with a noise-floor order is still faster and more
+accurate on these low-effective-order benchmarks (to n = 3,200).
+
+**Falsified tonight (kept on record):** generic-weight invariance of the degree (G32), two OEIS-suggested closed forms (A321526 at
+n = 5, A224800 at n = 6), my power-of-two guess for the generic full counts (G39), banded GD flatness (G25), and others in
+NOTEBOOK.md. **The degree formula d_n = 2^(2n−3)((n−1)! + 1) is a fit to four terms and is probably wrong** (d₆ ≥ 73,382 vs 103,424 predicted; not excluded).
+
+**Best next steps:** (a) certify d₆ (trace test); (b) prove an upper bound on the escape exponent and count the branches over
+each admissible direction, which would give e_n and a formula for d_n; (c) the o(n) entropy factor via the same degeneration.
+
 ## Summary (what changed tonight)
 
 The notes list five open problems (§10). Tonight's status, for SISO systems (and reciprocal MIMO where stated):
