@@ -1,0 +1,30 @@
+# G37: exact stratification of the e_n escaping solutions by growth exponent |E| ~ eps^-g (slope between eps1, eps2)
+using HomotopyContinuation, LinearAlgebra, Random, Printf
+n = parse(Int, ARGS[1])
+include_string(Main, replace(read("scripts/op1_hc.jl", String), r"t0 = time\(\).*"s => ""))
+mres = monodromy_solve(F, vec(E0), p0; target_solutions_count = Dict(3=>24, 4=>224, 5=>3200)[n], max_loops_no_progress = 5, threading = true, show_progress = false)
+p1 = parameters(mres); u1 = p1[1:n]; v1 = p1[n+1:2n]; du = Diagonal(u1); dv = Diagonal(v1)
+scaled(ε) = (q = copy(p1); q[2n+1:end] .*= ε; q)
+cur, prev = solutions(mres), p1; snap = Dict{Float64, Vector{Vector{ComplexF64}}}()
+for ε in (0.3, 0.1, 0.05, 0.03, 0.02)
+    r = solve(F, cur; start_parameters = prev, target_parameters = scaled(ε), threading = true, show_progress = false)
+    global cur = [solution(x) for x in path_results(r)]; global prev = scaled(ε); snap[ε] = cur
+    println("eps=$ε: ", count(is_success, path_results(r)), " successful of ", length(cur))
+end
+nrm(s) = norm(s)
+g = [log(nrm(snap[0.02][k]) / nrm(snap[0.03][k])) / log(1.5) for k in 1:length(cur)]
+hist = Dict{Int, Int}(); for x in g; key = round(Int, x); hist[key] = get(hist, key, 0) + 1; end
+println("growth exponents (|E| ~ eps^-g, rounded): ", sort(collect(hist)))
+println("raw exponent quantiles: ", [round(quantile, digits = 2) for quantile in sort(g)[[1, end ÷ 4, end ÷ 2, 3end ÷ 4, end]]])
+# x-profile of escaping ones by exponent
+for gg in sort(unique(round.(Int, g)))
+    gg == 0 && continue
+    idx = findall(round.(Int, g) .== gg); prof = Dict{Any, Int}()
+    for k in idx
+        Em = reshape(snap[0.02][k], n, n); F_ = svd(Em); x = F_.U[:, 1]; y = conj(F_.V[:, 1])
+        kx = findfirst(j -> abs(transpose(x) * du^j * x) > 1e-2, 0:n-1); ky = findfirst(j -> abs(transpose(y) * dv^j * y) > 1e-2, 0:n-1)
+        rk = count(F_.S ./ F_.S[1] .> 1e-2)
+        key = (rk, kx === nothing ? n : kx - 1, ky === nothing ? n : ky - 1); prof[key] = get(prof, key, 0) + 1
+    end
+    println("  exponent $gg: ", length(idx), " paths; (rank, #vanishing x-moments, #vanishing y-moments) => ", sort(collect(prof), by = x -> -x[2]))
+end

@@ -156,8 +156,25 @@ permutation matrices, all nondegenerate (Eᵀ D_u E must commute with D_v, so it
 Hence d_n = 2ⁿ⁻¹·n! + e_n, where e_n solutions escape to infinity. Homotopy continuation (HomotopyContinuation.jl,
 monodromy, which reproduces 24, 224 and 3,200 exactly) confirms the split: n = 3: 24 + 0; **n = 4: 192 at signed permutations + 32 at
 infinity**; n = 5: 1,882 tracked to signed permutations (of 1,920; the rest are path failures of a one-step track) + the rest at infinity.
-So e_n = 0, 0, 32, ≈1,280: the 'extra' critical points are born at infinity in the complex group, which is why no
-real-geometry count (Morse theory on compact SO(n)) sees them. *(Numerical homotopy; G33.)*
+So the 'extra' critical points are born at infinity in the complex group, which is why no real-geometry count (Morse
+theory on compact SO(n)) sees them. *(Numerical homotopy; G33.)*
+
+**Anatomy of the points at infinity (G36, G37).** Tracking b → εb with all paths alive (ε = 0.3 … 0.02) and reading the
+growth exponent |E| ~ ε^(−g):
+
+| n | finite (g = 0): 2ⁿ⁻¹·n! | g = 3 | g = 2 | total |
+|---|---|---|---|---|
+| 3 | 24 | 0 | 0 | 24 |
+| 4 | 192 | **32 = 2⁵** | 0 | 224 |
+| 5 | 1,920 | **1,024 = 2¹⁰** | **256 = 2⁸** | 3,200 |
+
+(n = 5 raw counts 1,909 / 1,034 / 255 with 36 paths lost near ε = 0.02; the decomposition shown is the only one consistent
+with the exact totals.) Every escaping solution approaches the boundary of SO(n, ℂ) along a **rank-one isotropic direction**
+E ≈ λ·x yᵀ (xᵀx = yᵀy = 0), and x, y lie on the **Vandermonde base locus** xᵀD_uᵏx = yᵀD_vᵏy = 0 for k = 0, 1, 2. In
+z = x∘x these are linear equations Σ u_iᵏ z_i = 0; at n = 4 they force z_i ∝ 1/∏_{j≠i}(u_i − u_j) (Lagrange interpolation),
+so x has 2ⁿ⁻¹ = 8 sign choices, likewise y, and the 32 = 8·8/2 escapes are the sign-compatible pairs. The g = 2 stratum
+at n = 5 is where x or y also kills the fourth moment (the unique Vandermonde point). *Status:* numerical; a proof would
+compute the critical points of the boundary ('initial') system on each stratum of the wonderful compactification of SO(n).
 
 ## Result 3. The entropy (Open Problem 2)
 
@@ -245,6 +262,13 @@ identity to 3e-16). Cost is counted in gradient-equivalents (one forward plus on
 Cost is flat in n, 15–100× below plain GD where GD converges at all; wall-clock at n = 1,600 is 16–29 s against
 ~79 min for a failed GD run. So A.4's iteration growth on structured systems is a conditioning effect that a
 second-order, still O(n)-per-pass, optimizer removes. Total work is O(n·K) = O(n²) per pass for K = 2n Markov parameters.
+
+**But subspace identification still wins on this benchmark (G31).** Ho–Kalman (dense n×n Hankel SVD) with a noise-floor
+order rule (r = 6–7, no oracle) recovers the response to 6e-4 to 1.7e-3, 3–10× more accurately than Gauss–Newton's 1e-2
+target, in 0.05 s (n = 400), 0.34 s (800), 3.7 s (1,600), 45 s (3,200) against GN's 1.9, 10, 23, 167 s. Dense SVD grows
+about 12× per doubling and GN 3–7×, so a dense crossover near n ≈ 10⁴ is plausible (extrapolated, not measured; the n = 3,200
+timings shared the CPU with other jobs). The comparison is moot anyway: with r ≈ 7 a truncated SVD costs O(n²r). These banded
+systems have low effective Hankel rank, so gradient fitting would only pay off on systems whose Hankel rank stays high.
 
 ## Negative results (honest outcomes)
 
