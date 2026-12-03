@@ -1,0 +1,7 @@
+Jv check: rel err 5.7e-11
+adjoint check <u, Jv> vs <J^H u, v>: rel err 3.0e-16
+{"n": 200, "seed": 0, "outer": 14, "cost": 166, "err": 0.009452992099524018, "sec": 1.2}
+{"n": 200, "seed": 1, "outer": 17, "cost": 235, "err": 0.009479285507476475, "sec": 1.8}
+{"n": 200, "seed": 2, "outer": 22, "cost": 250, "err": 0.006273018218123103, "sec": 1.8}
+{"n": 200, "seed": 3, "outer": 14, "cost": 180, "err": 0.007161357746329204, "sec": 1.4}
+{"n": 400, "seed": 0, "outer": 11, "cost": 130, "err": 0.004261558894142547, "sec": 2.0}
