@@ -4,7 +4,7 @@ Updated every cycle. If you are a fresh session, or your context was compressed,
 CHARTER.md (rules), then the **Portfolio** and the last few **Decision log** rows in NOTEBOOK.md.
 Nothing else needs re-deriving: results and proofs are in RESULTS.md, the full history is `git log`.
 
-**Last updated:** 2026-12-03 04:34 · **Run ends:** 10:00 · **Loop prompt:**
+**Last updated:** 2026-12-03 05:04 · **Run ends:** 10:00 · **Loop prompt:**
 `/loop keep working the Kempf–Ness overnight plan per CHARTER.md until 10:00 am`
 
 ## Environment
@@ -14,6 +14,14 @@ Nothing else needs re-deriving: results and proofs are in RESULTS.md, the full h
 - Audit: `.venv/bin/python audit.py` (appends to AUDIT.log; never edit or revert AUDIT.log).
 - Commit after every cycle: `git -c user.name="Claude (overnight run)" -c user.email="noreply@anthropic.com" commit`.
 - Decision-log rows are appended with a small inline Python snippet (see earlier commits); every row names the most ambitious option.
+
+## Phone view (user asked 05:00)
+
+- Public link (live while it runs): https://frozen-default-foam-dressing.trycloudflare.com/index.html
+- Pages are built by `.venv/bin/python scripts/build_site.py` into `site/` (git-ignored). **Rebuild at the end of every cycle.**
+- Served by `scripts/serve_site.py 8741` (127.0.0.1 only, no-store caching); tunnel `cloudflared tunnel --no-autoupdate --url http://127.0.0.1:8741`.
+- PIDs: server 58634, tunnel 58641, watchdog 58681 (scratchpad `watchdog.sh`); both close automatically Fri Dec 4 05:03.
+- If the user says they're done: kill the server and tunnel (check each PID's command first).
 
 ## Background jobs (check: `ps aux | grep -E "op1_msolve|msolve|scale_banded_pool|scale_iters"`)
 

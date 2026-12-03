@@ -133,3 +133,5 @@ At every cycle and right after any result, answer two separate questions: (1) wh
 **04:30** G27 partial (04:31): msolve at n = 4 gives eliminant degree 224 at 4 primes (NOT 192, so the n!*2^(n-1) guess is FALSIFIED; sequence 4, 24, 224). Patterns so far leave a rational factor of degree 5 or 8 possible; 30 more primes running to decide irreducibility and look for a prime cycle 113 <= p <= 221 (=> S_224 via Jordan).
 
 **04:38** G25 partial (04:38): banded iterations to 1e-2, 4 seeds each: n=100: 1100/2950/3325/6000 (median ~3100); n=200: 5450/14400/22225/27350 (~18300); n=400: 3675/7325/13325/13525 (~10300). Non-monotone in n, large seed spread; n = 800, 1600 running. n = 5 msolve still running.
+
+**05:04** Phone view (05:05): user asked for a Cloudflare tunnel. scripts/build_site.py renders RESULTS/NOTEBOOK/RESUME/CHARTER/AUDIT+git as pages in the chinese-world design-notes v3 style (site/, git-ignored); served by scripts/serve_site.py on 127.0.0.1:8741 (no-store); quick tunnel live; 24 h watchdog closes it Fri Dec 4 05:03. Rebuilt every cycle.
