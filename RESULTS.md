@@ -246,6 +246,24 @@ same argument on rows gives y. ∎ Numerically every one of the 64 directions ca
 The bound matches the numerics: at n = 4 every escape has exponent exactly 3 = (n−1)/(n−3); at n = 5 the exponents are 2 = (n−1)/(n−3)
 and 3. Still open: an upper bound on the exponent and the number of branches per stratum, which together would give e_n.
 
+**Roadmap to a formula for d_n (what is proved, what is missing).**
+
+| step | status |
+|---|---|
+| d_n = #critical points of tr(D_uED_vEᵀ) + tr(bᵀE) on SO(n, ℂ) (rank-one weights; linear term may be generic) | exact modular evidence n ≤ 4 (G32); the reduction itself is algebra (Thm 2⁵) |
+| d_n = 2ⁿ⁻¹·n! + e_n, e_n = number of branches escaping as b → 0 | **proved** (Thm 8) |
+| escape directions kill moments k < 2g/(g−1); growth exponent g ≥ (n−1)/(n−3) | **proved** (Lemma 7, Thm 8) |
+| e₂ = e₃ = 0, so d₂ = 4, d₃ = 24 | **proved** |
+| n = 4: escape directions are the 64 rank-one Vandermonde sign pairs in O(4) | **proved** (Cor 8.1) |
+| n = 4: exactly one branch per direction, sign det E = parity, so e₄ = 32 | numerical (G42, G46); needs a local lemma |
+| upper bound g ≤ 3 for all n | numerical (n = 4, 5); open |
+| strata for n ≥ 5 (n = 5: 1,024 at g = 3, 256 at g = 2) | numerical; directions not yet resolved (needs ε ≪ 0.02) |
+| d₆ | ≥ 73,382 (numerical lower bound); independent rerun + trace test was still running at 10:00 |
+
+The natural tool for the missing steps is the wonderful (De Concini–Procesi) compactification of SO(n): its boundary strata are
+indexed by subsets of simple roots, the rank-one isotropic escapes live on a single boundary divisor, and the branch count
+over each admissible direction is a local intersection multiplicity there.
+
 **Contrast: generic weights keep everything finite (G38).** For the generic weighted problem Σ aᵢⱼEᵢⱼ² + tr(bᵀE) the same
 degeneration b → 0 loses nothing (every path has exponent 0 at n = 3 and 4). The limits are block-structured: rows and
 columns split into matched blocks, each block a 'full' critical point (no zero entries) on O(k). Blocks of size 2 never

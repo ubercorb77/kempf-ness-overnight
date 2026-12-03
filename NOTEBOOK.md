@@ -40,6 +40,7 @@ Rules: see CHARTER.md. New entries are added at the bottom; earlier entries are 
 | 2026-12-03 08:05 | 2026-12-03 08:06 | moonshot | OP1 | Theorem 8: escape-rate bound, d_2 and d_3 proved |
 | 2026-12-03 08:06 | 2026-12-03 08:07 | moonshot | OP1 | Corollary 8.1; morning summary draft |
 | 2026-12-03 08:33 | 2026-12-03 08:34 | moonshot | OP1 | G46: det-parity of n = 4 escape directions |
+| 2026-12-03 08:59 | 2026-12-03 09:00 | main | OP1 | proof roadmap table for d_n in RESULTS |
 
 Categories: `moonshot` (targets 1–2), `main` (targets 3–4), `check` (re-checking existing claims), `infra` (setup, tooling).
 
