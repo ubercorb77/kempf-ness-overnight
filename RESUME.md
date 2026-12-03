@@ -4,7 +4,7 @@ Updated every cycle. If you are a fresh session, or your context was compressed,
 CHARTER.md (rules), then the **Portfolio** and the last few **Decision log** rows in NOTEBOOK.md.
 Nothing else needs re-deriving: results and proofs are in RESULTS.md, the full history is `git log`.
 
-**Last updated:** 2026-12-03 05:04 · **Run ends:** 10:00 · **Loop prompt:**
+**Last updated:** 2026-12-03 05:09 · **Run ends:** 10:00 · **Loop prompt:**
 `/loop keep working the Kempf–Ness overnight plan per CHARTER.md until 10:00 am`
 
 ## Environment

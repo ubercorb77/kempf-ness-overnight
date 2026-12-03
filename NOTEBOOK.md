@@ -101,6 +101,7 @@ At every cycle and right after any result, answer two separate questions: (1) wh
 | 2026-12-03 04:30 | Continue OP1 (G27, 30 more primes at n = 4 running). SCALE: G23 done; G25 banded still running. | Results: G23 confirmed (flat), G27 degree 224 (numeric guess falsified, Galois question pending). | OP1: settle S_224 at n = 4 (running) and look for a formula for the degree sequence 4, 24, 224. Chosen. |
 | 2026-12-03 04:34 | OP1 continues: msolve at n = 5 (one prime, background, cap ~2 h) for the next degree. Banded study (G25) still running. | Result G27: S_224 at n = 4, degree formula guess falsified. | OP1: n = 5 degree + Galois group (running); if too slow, stop at n = 4 and record. Chosen. |
 | 2026-12-03 04:38 | No change: waiting on msolve n = 5 (OP1) and banded n = 800/1600 (SCALE). | No new completed result; partial banded data logged. | OP1: n = 5 degree/Galois (running). |
+| 2026-12-03 05:09 | No change: msolve n = 5 (OP1) and banded n = 1600 (SCALE) still running. | Partial result: banded n = 800 hits the iteration cap (iterations grow with n); waiting for n = 1600 before resolving G25. | OP1: n = 5 degree/Galois (running, cap 06:30). |
 
 ## Notes
 
@@ -135,3 +136,5 @@ At every cycle and right after any result, answer two separate questions: (1) wh
 **04:38** G25 partial (04:38): banded iterations to 1e-2, 4 seeds each: n=100: 1100/2950/3325/6000 (median ~3100); n=200: 5450/14400/22225/27350 (~18300); n=400: 3675/7325/13325/13525 (~10300). Non-monotone in n, large seed spread; n = 800, 1600 running. n = 5 msolve still running.
 
 **05:04** Phone view (05:05): user asked for a Cloudflare tunnel. scripts/build_site.py renders RESULTS/NOTEBOOK/RESUME/CHARTER/AUDIT+git as pages in the chinese-world design-notes v3 style (site/, git-ignored); served by scripts/serve_site.py on 127.0.0.1:8741 (no-store); quick tunnel live; 24 h watchdog closes it Fri Dec 4 05:03. Rebuilt every cycle.
+
+**05:09** G25 partial (05:09): n = 800 banded: 0/4 reached 1e-2 within the 30000-iteration cap (final errors 0.013, 0.015, 0.018, 0.020; ~31 min each). With n=100 ~3100, 200 ~18300, 400 ~10300 (medians), iterations to 1e-2 GROW with n for banded systems, unlike the flat dense case (G23). This points against G25 and toward A.4's worry; n = 1600 (2 seeds) still running. msolve n = 5: 66 CPU-min so far, cap ~06:30.
