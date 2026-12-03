@@ -173,7 +173,7 @@ growth exponent |E| ~ ε^(−g):
 with the exact totals.) Every escaping solution approaches the boundary of SO(n, ℂ) along a **rank-one isotropic direction**
 E ≈ λ·x yᵀ (xᵀx = yᵀy = 0), and x, y lie on the **Vandermonde base locus** xᵀD_uᵏx = yᵀD_vᵏy = 0 for k = 0, 1, 2. In
 z = x∘x these are linear equations Σ u_iᵏ z_i = 0; at n = 4 they force z_i ∝ 1/∏_{j≠i}(u_i − u_j) (Lagrange interpolation),
-so x has 2ⁿ⁻¹ = 8 sign choices, likewise y, and the 32 = 8·8/2 escapes are the sign-compatible pairs. The g = 2 stratum
+so x has 2ⁿ⁻¹ = 8 sign choices, likewise y, and the 32 = 8·8/2 escapes are exactly the pairs with ∏(signs of x)·∏(signs of y) = +1, each used once (checked pair by pair, G42). The g = 2 stratum
 at n = 5 is where x or y also kills the fourth moment (the unique Vandermonde point). *Status:* numerical; a proof would
 compute the critical points of the boundary ('initial') system on each stratum of the wonderful compactification of SO(n).
 
