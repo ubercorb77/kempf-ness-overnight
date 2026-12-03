@@ -1,6 +1,6 @@
 # Kempf–Ness open problems: an overnight research log
 
-One night (2026-12-03, ~02:30–10:00) of systematic work on the open problems in §10 of the notes
+One night (2026-12-03, ~03:00–10:00) of systematic work on the open problems in §10 of the notes
 *Kempf–Ness for linear systems* (v6), done by Claude under a fixed charter, with a decision log and an automatic audit.
 Everything that was tried, including what failed, is recorded here.
 
