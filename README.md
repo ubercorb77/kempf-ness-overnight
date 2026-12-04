@@ -32,7 +32,7 @@ were falsified during the night (two OEIS-suggested formulas among them); they a
 | [NOTEBOOK.md](NOTEBOOK.md) | time log, every guess (G1–G46) with its test and outcome, portfolio, decision log |
 | [CHARTER.md](CHARTER.md) | the rules the run followed |
 | [RESUME.md](RESUME.md) | recovery file used during the run (state at the end) |
-| [audit.py](audit.py), [AUDIT.log](AUDIT.log) | automatic checks of the charter's rules, and their history |
+| [audit.py](audit.py) | automatic checks of the charter's rules; history is written to local, git-ignored `AUDIT.log` |
 | `scripts/` | one script per experiment (`t1_*`, `op1_*`, `op2_*`, `op3_*`, `scale_*`) |
 | `results/` | raw outputs, including the msolve inputs and eliminants |
 | `jl/` | Julia project (HomotopyContinuation.jl) |

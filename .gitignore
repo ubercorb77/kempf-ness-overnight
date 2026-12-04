@@ -3,3 +3,13 @@ __pycache__/
 *.pyc
 site/
 results/*.jls
+
+# Internal audit history and local installation logs.
+/AUDIT.log
+/results/julia_install.log
+
+# Lean dependency cache and generated build output.
+/lean/.lake/
+
+# macOS metadata.
+.DS_Store
