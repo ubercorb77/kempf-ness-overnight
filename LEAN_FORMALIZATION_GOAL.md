@@ -47,6 +47,12 @@ Formalize realizations, transfer functions and Markov parameters, controllabilit
 
 Connect the formal definitions to the source's actual realization and transfer-function problems. Include every claimed state and port dimension, with the stated hypotheses.
 
+### Duality and spectral Gram matrices
+
+Cover conjugate-transpose duality, its action on minimality, transfer functions, gauge transformations, moment maps, tangents, and the restricted elliptic operator. Include the claimed invariance of the minimum energy, quotient metric, and entropy; inversion of the positive balancing gauge; dual eigenframes and inverse Gram matrices; the positive-definite inversion isometry and gradient-flow correspondence; and persymmetry and fixed-point statements. Audit the separate claim that gradient trajectories follow a single geodesic.
+
+Keep the positive balancing gauge distinct from the eigenvector Gram matrix. Preserve eigenframe normalization conventions and the transpose of the input/output ports under MIMO duality. Prove the spectral Gram, normality, and Schur-inequality statements and the exact transformation laws under eigenvector rescaling.
+
 ### Exact balancing at order two
 
 Cover Theorem 1 and its geometric form: the balanced Gram matrix, existence and uniqueness of the scalar root, positive definiteness, stationarity, global minimality, quartic and radical claims, limiting formulas, and boundary cases. Prove the connection between the scalar reduction and the original optimization problem.
@@ -103,6 +109,7 @@ Inspect the existing corrections and audit these concerns wherever unresolved:
 - Sampled floating-point ranks and null spaces do not certify generic coordinate rank or the absence of polynomial invariants.
 - Repeated modular degrees and factorization patterns need a proved connection to characteristic-zero elimination and Galois theory.
 - Balance preservation and natural-gradient statements need the correct continuous or discrete formulation, gradient convention, and constraints.
+- Capping the Hatano–Nelson asymmetry parameter does not automatically bound transient growth after independent random perturbations and spectral-radius normalization. Audit the truth generator separately from the row-sum-based stable initialization in `scripts/scale_banded.py`.
 
 When a claim is false, produce a Lean-checked counterexample to the original statement and a proved corrected statement where possible. Record the correction and its effects on dependent results. When a statement is ambiguous, document the interpretation and why it matches the source.
 

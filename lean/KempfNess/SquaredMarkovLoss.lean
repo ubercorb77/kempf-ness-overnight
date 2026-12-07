@@ -48,8 +48,10 @@ theorem squaredMarkovLoss_fderiv_apply {n m p : ℕ} (k : ℕ) (i : Fin p) (j : 
   simp only [two_smul, ContinuousLinearMap.add_apply, ContinuousLinearMap.comp_apply, innerSL_apply]
   change inner ℝ (v.markov k i j - target) (markovDerivative v k w.coordinates i j) +
     inner ℝ (v.markov k i j - target) (markovDerivative v k w.coordinates i j) = _
-  rw [markovDerivative_apply, real_inner_eq_re_inner (𝕜 := ℂ)]
-  simp only [RCLike.inner_apply', Complex.star_def]
+  have hr (z u : ℂ) : inner ℝ z u = (star z * u).re := by
+    rw [real_inner_eq_re_inner (𝕜 := ℂ), RCLike.inner_apply']
+    rfl
+  rw [markovDerivative_apply, hr]
   ring
 
 noncomputable def quotientSquaredMarkovLoss {n m p : ℕ} (k : ℕ) (i : Fin p) (j : Fin m)

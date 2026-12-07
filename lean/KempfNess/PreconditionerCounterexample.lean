@@ -95,6 +95,7 @@ theorem quotient_directions_not_collinear (a : ℝ) :
   have hm := congrArg
     (fun ξ : TransferModel 1 1 1 =>
       ((quotientMarkovDerivative (balancedProjection balancedSystem) 1).restrictScalars ℝ) ξ) h
+  dsimp only at hm
   rw [map_smul] at hm
   change quotientMarkovDerivative (transferQuotientMk (balancedToMinimal balancedSystem)) 1
     (quotientDerivative (balancedToMinimal balancedSystem) (precondition gradient).coordinates) =
@@ -117,6 +118,7 @@ theorem preconditioned_step (η : ℝ) :
   ext i j <;>
     simp [coordinateEquiv, coordinates, eulerStep, Realization.add, Realization.smul,
       system, systemAt, precondition_A, precondition_B, precondition_C, gradient, scalar_apply]
+  ring
 
 theorem step_minimal_balanced (η : ℝ) :
     (eulerStep system (precondition gradient) η).Minimal ∧
@@ -144,7 +146,7 @@ theorem fixed_positive_preconditioner_counterexample :
     (∀ x y, ambientRealPairing 1 1 1 (operator x) y = ambientRealPairing 1 1 1 x (operator y)) ∧
     (∀ x, x ≠ 0 → 0 < ambientRealPairing 1 1 1 (operator x) x) ∧
     (∀ g v, precondition (gauge g v) = gauge g (precondition v)) ∧
-    (∀ v w, v.orbitAdjoint w = 0 → v.orbitAdjoint (precondition w) = 0) ∧
+    (∀ v w : KempfNess.Realization 1 1 1, v.orbitAdjoint w = 0 → v.orbitAdjoint (precondition w) = 0) ∧
     ContDiff ℝ ⊤ loss ∧ GaugeInvariant loss ∧ (∀ x, 0 ≤ loss x) ∧
     IsFrobeniusGradient loss system gradient ∧
     (∀ a : ℝ, quotientDerivative (balancedToMinimal balancedSystem) (precondition gradient).coordinates ≠
@@ -158,5 +160,30 @@ theorem fixed_positive_preconditioner_counterexample :
     quotient_directions_not_collinear,
     fun η hη hη1 => ⟨(step_minimal_balanced η).1, (step_minimal_balanced η).2,
       step_decreases_loss η hη hη1⟩⟩
+
+theorem loss_independent_rescaling_claim_false :
+    ¬ (∀ P : Ambient 1 1 1 →L[ℝ] Ambient 1 1 1,
+      (∀ x y, ambientRealPairing 1 1 1 (P x) y = ambientRealPairing 1 1 1 x (P y)) →
+      (∀ x, x ≠ 0 → 0 < ambientRealPairing 1 1 1 (P x) x) →
+      Function.Bijective P →
+      (∀ (g : (Matrix (Fin 1) (Fin 1) ℂ)ˣ) (v : KempfNess.Realization 1 1 1),
+        (coordinateEquiv 1 1 1).symm (P (gauge g v).coordinates) =
+          gauge g ((coordinateEquiv 1 1 1).symm (P v.coordinates))) →
+      (∀ v w : KempfNess.Realization 1 1 1, v.orbitAdjoint w = 0 →
+        v.orbitAdjoint ((coordinateEquiv 1 1 1).symm (P w.coordinates)) = 0) →
+      ∀ (L : Ambient 1 1 1 → ℝ) (E : TransferQuotient 1 1 1 → ℝ)
+        (v : BalancedLocus 1 1 1) (G : KempfNess.Realization 1 1 1),
+      ContDiff ℝ ⊤ L → GaugeInvariant L → (∀ x, 0 ≤ L x) →
+      ContMDiff (𝓘(ℝ, TransferModel 1 1 1)) (𝓘(ℝ)) ⊤ E →
+      (∀ w : MinimalLocus 1 1 1, E (transferQuotientMk w) = L w.val) →
+      IsFrobeniusGradient L (balancedRealization v) G →
+      ∃ a : ℝ, quotientDerivative (balancedToMinimal v) (P G.coordinates) =
+        a • quotientGradient E (balancedProjection v)) := by
+  intro h
+  obtain ⟨a, ha⟩ := h operator operator_selfAdjoint operator_positive operator_bijective
+    precondition_gauge precondition_horizontal loss quotientLoss balancedSystem gradient
+    loss_contDiff loss_gaugeInvariant loss_nonneg quotientLoss_contMDiff quotientLoss_pullback
+    gradient_isFrobeniusGradient
+  exact quotient_directions_not_collinear a ha
 
 end KempfNess.PreconditionerCounterexample

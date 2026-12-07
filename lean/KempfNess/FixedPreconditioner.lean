@@ -85,6 +85,16 @@ theorem operator_positive (x : Ambient 1 1 1) (hx : x ≠ 0) :
   rw [ambientRealPairing_apply, precondition_quadratic]
   exact add_pos_of_pos_of_nonneg he (sq_nonneg _)
 
+theorem operator_bijective : Function.Bijective operator := by
+  have hi : Function.Injective operator := by
+    intro x y h
+    by_contra hxy
+    have hp := operator_positive (x - y) (sub_ne_zero.mpr hxy)
+    have hz : operator (x - y) = 0 := by rw [map_sub, h, sub_self]
+    rw [hz, map_zero, ContinuousLinearMap.zero_apply] at hp
+    exact (lt_irrefl 0) hp
+  exact ⟨hi, (LinearMap.injective_iff_surjective (f := operator.toLinearMap)).mp hi⟩
+
 theorem oneState_conjugate (g : (Matrix (Fin 1) (Fin 1) ℂ)ˣ)
     (M : Matrix (Fin 1) (Fin 1) ℂ) : conjugate g M = M := by
   have h := congrArg (fun X : Matrix (Fin 1) (Fin 1) ℂ => X 0 0) (Units.mul_inv g)
